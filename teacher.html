@@ -302,10 +302,13 @@ function vExam(w){
           c4.appendChild(d);});
         box.appendChild(c4);}
     }
+    var c5=E('div','card');c5.appendChild(E('h2',null,'الشهادات'));var cs=E('p','muted','…');c5.appendChild(cs);var cb=E('button','btn gold','');c5.appendChild(cb);box.appendChild(c5);
+    function cst(o){cs.innerHTML=o?'الشهادات <b>ظاهرة</b> للبنات: كل بنت تُنهي الاختبار تظهر لها شهادتها فورًا باسمها الذي كتبته ونسبتها النهائية، بتاريخ يوم الاختبار. والشهادات لا تُحفظ في قاعدة البيانات، بل تُرسم في جوال البنت.':'الشهادات <b>مخفية</b> عن البنات الآن.';cb.textContent=o?'إخفاء الشهادات':'إظهار الشهادات';cb.onclick=function(){cb.disabled=true;rpc('admin_cert',{p_token:TOK,p_open:!o}).then(function(r){cb.disabled=false;cst(r.open);});};}
+    rpc('admin_cert',{p_token:TOK}).then(function(r){cst(r.open);});
     var c2=E('div','card');c2.appendChild(E('h2',null,'الدرجة النهائية'));c2.appendChild(E('p','muted','الحضور ٣٠٪ من تأكيدات الاستماع لدروس المستوى الأول الخمسة · الواجبات ١٠٪ (واجبان، لكل واحد ٥) · الاختبار ٦٠٪. من لم تسلِّم شيئًا يُحسب لها صفر فيه.'));
     var tb=H('<div class="toolbar"><input class="in" placeholder="بحث بالاسم"></div>');c2.appendChild(tb);var hold=E('div');c2.appendChild(hold);
     function fill(){var q=tb.querySelector('input').value.trim();hold.innerHTML='';var t=H('<table><tr><th>البنت</th><th>الحضور</th><th>الواجبات</th><th>الاختبار</th><th>النهائية</th></tr></table>');
-      F.filter(function(x){return !q||x.name.indexOf(q)>-1;}).forEach(function(x){t.appendChild(TR('<tr><td>'+esc(x.name)+(x.circle?'<br><small class="muted">'+esc(x.circle)+'</small>':'')+'</td><td>'+ar(x.listens)+' / ٥</td><td>'+ar(x.hw)+' / ١٠</td><td>'+(x.exam==null?'—':ar(x.exam)+' / ٣٥')+'</td><td><b style="color:'+colorFor(Math.round(x.final))+'">'+ar(x.final)+'٪</b></td></tr>'));});
+      F.filter(function(x){return !q||x.name.indexOf(q)>-1;}).forEach(function(x){t.appendChild(TR('<tr><td>'+esc(x.name)+(x.circle?'<br><small class="muted">'+esc(x.circle)+'</small>':'')+'</td><td>'+ar(x.listens)+' / ٥</td><td>'+ar(x.hw)+' / ١٠</td><td>'+(x.exam==null?'—':ar(x.exam)+' / ٣٥')+'</td><td><b style="color:'+colorFor(Math.round(x.final))+'">'+ar(x.final)+'٪</b>'+(x.exam!=null?'<br><a href="cert.html?sid='+x.id+'" style="font-size:.8rem">الشهادة</a>':'')+'</td></tr>'));});
       hold.appendChild(t);}
     tb.querySelector('input').oninput=fill;fill();box.appendChild(c2);
   }).catch(function(e){console.error(e);box.textContent='تعذَّر التحميل';});

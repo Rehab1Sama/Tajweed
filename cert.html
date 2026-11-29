@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3b46">
+<title>شهادتي · مختبر التجويد</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:wght@400;700&family=Readex+Pro:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:Cairo,system-ui,sans-serif;color:#16323a;background:#eef3f2;line-height:1.8}
+.top{position:sticky;top:0;z-index:5;background:#fafcfcf2;border-bottom:1px solid #d9e2e1;padding:9px 16px;display:flex;align-items:center;gap:10px}
+.top b{font:700 .95rem 'Readex Pro',sans-serif;margin-inline-end:auto}
+.top a{border:1px solid #d9e2e1;border-radius:999px;background:#fff;padding:4px 12px;color:#16323a;text-decoration:none;font-size:.82rem}
+.wrap{max-width:980px;margin:auto;padding:16px 12px 40px;text-align:center}
+#img{width:100%;height:auto;border-radius:10px;box-shadow:0 14px 34px rgba(10,40,48,.18);display:block;background:#fff}
+.cta{display:inline-block;margin-top:16px;border:0;border-radius:14px;padding:12px 26px;background:linear-gradient(180deg,#f0b550,#e3a33b);color:#3a2a07;font:700 1.02rem 'Readex Pro',sans-serif;text-decoration:none;box-shadow:0 8px 22px rgba(227,163,59,.35)}
+.note{color:#5f7176;font-size:.88rem;margin-top:10px}
+.msg{background:#fff;border:1px solid #d9e2e1;border-radius:20px;padding:28px 18px;margin-top:10px}
+.msg h2{font:700 1.2rem 'Readex Pro',sans-serif;margin:.2rem 0}
+canvas{display:none}
+</style>
+</head>
+<body>
+<div class="top"><b>شهادتي</b><a href="index.html">المختبر</a></div>
+<div class="wrap" id="app"><p class="note">جارٍ تجهيز الشهادة…</p></div>
+<canvas id="c"></canvas>
+<script src="cert.js"></script>
+<script>
+var URL_='https://irhzjasfkotqlctstgyw.supabase.co',KEY_='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlyaHpqYXNma290cWxjdHN0Z3l3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyOTExNDksImV4cCI6MjExMDg2NzE0OX0.pK694weHk2VM_Lvg5axzMYllQOGcBh2F9OKMhq4_ogw';
+function ls(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function rpc(n,a){return fetch(URL_+'/rest/v1/rpc/tj_'+n,{method:'POST',headers:{apikey:KEY_,Authorization:'Bearer '+KEY_,'Content-Type':'application/json'},body:JSON.stringify(a||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||'ERR');return j;});});}
+var app=document.getElementById('app'),TOK=ls('lab-token'),ADM=ls('lab-admin'),q=new URLSearchParams(location.search),SID=q.get('sid');
+function msg(t,b){app.innerHTML='<div class="msg"><h2>'+t+'</h2>'+(b||'')+'</div>';}
+function img(src){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i);};i.onerror=no;i.src=src;});}
+function draw(c){
+  var fonts=['400 48px Cairo','700 48px Cairo','400 42px Amiri','700 56px Amiri'].map(function(f){return document.fonts.load(f);});
+  Promise.all([img('cert-logo.png'),img('cert-title.png')].concat(fonts)).then(function(r){
+    var cv=document.getElementById('c');drawCertificate(cv,{name:c.name,pct:c.pct,date:c.date},r[0],r[1]);
+    var url=cv.toDataURL('image/jpeg',.92);
+    app.innerHTML='<img id="img" alt="الشهادة"><a class="cta" id="dl">تحميل الشهادة</a><p class="note">إن لم يبدأ التحميل، اضغطي على الشهادة مطوَّلًا ثم اختاري «حفظ الصورة» 🌸</p>';
+    document.getElementById('img').src=url;var a=document.getElementById('dl');a.href=url;a.download='شهادة-'+(c.name||'مختبر-التجويد').replace(/\s+/g,'-')+'.jpg';
+  }).catch(function(){msg('تعذَّر تجهيز الشهادة','<p>حدِّثي الصفحة وحاولي مرة أخرى.</p>');});
+}
+if(SID&&ADM){rpc('admin_cert',{p_token:ADM,p_sid:+SID}).then(function(r){if(!r.cert)return msg('لا توجد بيانات');draw(r.cert);}).catch(function(){msg('سجِّلي الدخول في لوحة المعلمة أولًا');});}
+else if(!TOK){msg('سجِّلي دخولك أولًا','<p><a href="index.html">الذهاب لتسجيل الدخول ‹</a></p>');}
+else rpc('my_certificate',{p_token:TOK}).then(function(r){
+  if(!r.open)return msg('الشهادة لم تُعتمد بعد','<p>ستظهر شهادتكِ هنا بعد اعتمادها من الأستاذة بإذن الله 🌸</p>');
+  if(!r.eligible)return msg('الشهادة بعد الاختبار','<p>تظهر الشهادة لمن أدَّت اختبار المستوى الأول.</p>');
+  draw(r);
+}).catch(function(x){if(/SESSION/.test(x.message))msg('انتهت جلستكِ','<p><a href="index.html">سجِّلي الدخول من جديد ‹</a></p>');else msg('تعذَّر الاتصال','<p>تأكدي من الإنترنت ثم حدِّثي الصفحة.</p>');});
+</script>
+</body>
+</html>
