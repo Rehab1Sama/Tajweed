@@ -8,7 +8,15 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.content.ContentValues;
+import android.content.pm.PackageManager;
+import android.provider.MediaStore;
+import android.util.Base64;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 import android.os.Environment;
 import android.view.View;
 import android.webkit.CookieManager;
@@ -59,7 +67,7 @@ public class MainActivity extends Activity {
         s.setUseWideViewPort(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
-        s.setUserAgentString(s.getUserAgentString() + " TajweedLabApp");
+        s.setUserAgentString(s.getUserAgentString() + " TajweedLabApp TajweedLabApp/2");
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
 
@@ -91,6 +99,7 @@ public class MainActivity extends Activity {
         });
 
         web.setDownloadListener((url, userAgent, contentDisposition, mimetype, length) -> {
+            if (url.startsWith("data:image/")) { saveDataImage(url, URLUtil.guessFileName(url, contentDisposition, mimetype)); return; }
             if (url.startsWith("blob:") || url.startsWith("data:")) {
                 Toast.makeText(this, "لتنزيل الملف افتحي الموقع من المتصفح", Toast.LENGTH_LONG).show();
                 return;
@@ -146,6 +155,53 @@ public class MainActivity extends Activity {
                 if (c != null) c.disconnect();
             }
         }).start();
+    }
+
+    private String pendingData, pendingName;
+    private static final int STORAGE_REQ = 1002;
+
+    /** حفظ صورة (مثل الشهادة) في معرض الصور */
+    private void saveDataImage(String dataUrl, String name) {
+        try {
+            int comma = dataUrl.indexOf(',');
+            String meta = dataUrl.substring(5, comma);
+            String mime = meta.split(";")[0];
+            String ext = mime.endsWith("png") ? ".png" : ".jpg";
+            String fname = "شهادة-مختبر-التجويد-" + System.currentTimeMillis() + ext;
+            byte[] bytes = Base64.decode(dataUrl.substring(comma + 1), Base64.DEFAULT);
+            if (Build.VERSION.SDK_INT >= 29) {
+                ContentValues v = new ContentValues();
+                v.put(MediaStore.Images.Media.DISPLAY_NAME, fname);
+                v.put(MediaStore.Images.Media.MIME_TYPE, mime);
+                v.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/مختبر التجويد");
+                Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+                try (OutputStream os = getContentResolver().openOutputStream(uri)) { os.write(bytes); }
+            } else {
+                if (checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                    pendingData = dataUrl; pendingName = name;
+                    requestPermissions(new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, STORAGE_REQ);
+                    return;
+                }
+                File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "مختبر التجويد");
+                dir.mkdirs();
+                File f = new File(dir, fname);
+                try (FileOutputStream os = new FileOutputStream(f)) { os.write(bytes); }
+                sendBroadcast(new Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE, Uri.fromFile(f)));
+            }
+            Toast.makeText(this, "حُفظت الشهادة في معرض الصور 🌸", Toast.LENGTH_LONG).show();
+        } catch (Exception e) {
+            Toast.makeText(this, "تعذَّر الحفظ، صوِّري الشاشة أو افتحي الموقع من المتصفح", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(code, perms, res);
+        if (code == STORAGE_REQ && pendingData != null) {
+            String d = pendingData, n = pendingName; pendingData = null;
+            if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) saveDataImage(d, n);
+            else Toast.makeText(this, "لم يُسمح بالحفظ", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void openExternal(Uri u) {

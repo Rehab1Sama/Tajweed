@@ -78,6 +78,7 @@ function load(){
   rpc('exam_get',{p_token:TOK}).then(function(r){
     var e=r.exam;if(!e)return msg('لا يوجد اختبار الآن','<p>سيظهر هنا عند موعده بإذن الله 🌸</p>');
     if(r.sub)return done(e,r.sub.score,r.sub.total);
+    if(e.state==='soon'){var dt=new Date(e.open_at)-new Date(r.now||Date.now());if(dt>0&&dt<864e5)setTimeout(function(){location.reload();},dt+3000);}
     if(e.state==='soon')return msg(e.title,'<p>يفتح الاختبار <b>'+when(e.open_at)+'</b> بتوقيت مكة<br><span class="note">(الساعة '+local(e.open_at)+' بتوقيتكِ)</span></p><p>ويُقفل '+when(e.close_at)+' بتوقيت مكة<br><span class="note">(الساعة '+local(e.close_at)+' بتوقيتكِ)</span></p><p class="note">محاولة واحدة فقط، فاستعدِّي جيدًا 🌿</p>');
     if(e.state==='closed')return msg('انتهى وقت الاختبار','<p>أُقفل الاختبار '+when(e.close_at)+' بتوقيت مكة.</p>');
     form(e);

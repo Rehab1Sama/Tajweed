@@ -31,7 +31,7 @@ canvas{display:none}
 var URL_='https://irhzjasfkotqlctstgyw.supabase.co',KEY_='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlyaHpqYXNma290cWxjdHN0Z3l3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyOTExNDksImV4cCI6MjExMDg2NzE0OX0.pK694weHk2VM_Lvg5axzMYllQOGcBh2F9OKMhq4_ogw';
 function ls(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function rpc(n,a){return fetch(URL_+'/rest/v1/rpc/tj_'+n,{method:'POST',headers:{apikey:KEY_,Authorization:'Bearer '+KEY_,'Content-Type':'application/json'},body:JSON.stringify(a||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||'ERR');return j;});});}
-var app=document.getElementById('app'),TOK=ls('lab-token'),ADM=ls('lab-admin'),q=new URLSearchParams(location.search),SID=q.get('sid');
+var UA=navigator.userAgent,APP=/TajweedLabApp/.test(UA),OLDAPP=APP&&!/TajweedLabApp\/2/.test(UA),app=document.getElementById('app'),TOK=ls('lab-token'),ADM=ls('lab-admin'),q=new URLSearchParams(location.search),SID=q.get('sid');
 function msg(t,b){app.innerHTML='<div class="msg"><h2>'+t+'</h2>'+(b||'')+'</div>';}
 function img(src){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i);};i.onerror=no;i.src=src;});}
 function draw(c){
@@ -39,7 +39,7 @@ function draw(c){
   Promise.all([img('cert-logo.png'),img('cert-title.png')].concat(fonts)).then(function(r){
     var cv=document.getElementById('c');drawCertificate(cv,{name:c.name,pct:c.pct,date:c.date,hijri:c.hijri},r[0],r[1]);
     var url=cv.toDataURL('image/jpeg',.92);
-    app.innerHTML='<img id="img" alt="الشهادة"><a class="cta" id="dl">تحميل الشهادة</a><p class="note">إن لم يبدأ التحميل، اضغطي على الشهادة مطوَّلًا ثم اختاري «حفظ الصورة» 🌸</p>';
+    app.innerHTML='<img id="img" alt="الشهادة"><a class="cta" id="dl">تحميل الشهادة</a><p class="note">'+(OLDAPP?'لتحميل الشهادة حدِّثي تطبيق المختبر من <a href="https://github.com/Rehab1Sama/Tajweed/releases/latest/download/tajweed-lab.apk">هذا الرابط</a>، أو افتحي الموقع من المتصفح، أو صوِّري الشاشة 🌸':APP?'تُحفظ الشهادة في معرض الصور داخل مجلد «مختبر التجويد» 🌸':'إن لم يبدأ التحميل، اضغطي على الشهادة مطوَّلًا ثم اختاري «حفظ الصورة» 🌸')+'</p>';
     document.getElementById('img').src=url;var a=document.getElementById('dl');a.href=url;a.download='شهادة-'+(c.name||'مختبر-التجويد').replace(/\s+/g,'-')+'.jpg';
   }).catch(function(){msg('تعذَّر تجهيز الشهادة','<p>حدِّثي الصفحة وحاولي مرة أخرى.</p>');});
 }
