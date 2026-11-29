@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3b46">
+<title>اختبار المستوى الأول · مختبر التجويد</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16323a;--muted:#5f7176;--line:#d9e2e1;--sf:#fff;--glass:#e9f6fb;--amber:#e3a33b;--amber2:#fcebc9;--ok:#2e8b57;--bad:#c4473d;--deep:#0f3b46;
+--fd:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--fb:'IBM Plex Sans Arabic',system-ui,sans-serif;--fq:'Amiri Quran','Amiri',serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:#1f2b2e;font-family:var(--fb);line-height:1.8;background-color:#eef3f2;background-image:linear-gradient(rgba(255,255,255,.75) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.75) 2px,transparent 2px);background-size:46px 46px}
+button,input,textarea{font:inherit}
+.top{position:sticky;top:0;z-index:20;background:#fafcfcf2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:9px 16px;display:flex;align-items:center;gap:10px}
+.top b{font:700 .95rem var(--fd);color:var(--ink);margin-inline-end:auto}
+.top a{border:1px solid var(--line);border-radius:999px;background:#fff;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:.82rem}
+.prog{font:600 .82rem var(--fd);color:var(--deep);background:var(--amber2);border-radius:999px;padding:3px 12px}
+.wrap{max-width:760px;margin:auto;padding:16px 14px 90px}
+.hero{border-radius:24px;color:#e8f3f5;padding:22px 20px;background:radial-gradient(120% 100% at 80% 0%,#23596a 0%,#0f3b46 48%,#0a2830 100%);box-shadow:0 20px 40px rgba(10,40,48,.28);margin-bottom:16px}
+.hero small{color:#8fb6c0;font-weight:600}
+.hero h1{font:700 clamp(1.4rem,5.4vw,2rem) var(--fd);margin:.1rem 0 .4rem;color:#fff}
+.hero p{margin:.2rem 0;color:#c9dde2}
+.qc{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:14px 15px;margin-bottom:12px;box-shadow:0 10px 22px -20px rgba(10,40,48,.6)}
+.qc.miss{border-color:#efc3be;box-shadow:0 0 0 3px #fbe4e1}
+.qn{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:9px;background:var(--deep);color:#fff;font:700 .85rem var(--fd);margin-inline-end:8px;padding:0 6px}
+.qt{font:600 1rem var(--fd);color:var(--ink)}
+.qt .req{color:var(--bad)}
+.qr{font-family:var(--fq);font-size:1.25em;font-weight:400;color:var(--deep)}
+.tag{display:inline-block;font-size:.72rem;color:var(--muted);background:#f1f5f5;border-radius:999px;padding:0 9px;margin-inline-start:6px}
+.ops{display:grid;gap:8px;margin-top:10px}
+.ops.two{grid-template-columns:1fr 1fr}
+.op{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:13px;padding:10px 12px;cursor:pointer;background:#fbfdfd;transition:.15s}
+.op input{accent-color:var(--deep);width:18px;height:18px;flex:none;margin:0}
+.op:has(input:checked){border-color:var(--deep);background:var(--glass)}
+.op.right{border-color:var(--ok);background:#edf8f0}
+.in{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:10px 12px;margin-top:10px;background:#fbfdfd}
+textarea.in{min-height:110px;resize:vertical}
+.in:focus{outline:none;border-color:var(--deep)}
+.send{position:fixed;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fafcfcf2;backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;justify-content:center}
+.cta{border:0;border-radius:14px;padding:12px 30px;background:linear-gradient(180deg,#f0b550,#e3a33b);color:#3a2a07;font:700 1.05rem var(--fd);box-shadow:0 8px 22px rgba(227,163,59,.35);cursor:pointer}
+.cta:disabled{opacity:.5}
+.msg{text-align:center;background:var(--sf);border:1px solid var(--line);border-radius:22px;padding:28px 18px}
+.msg h2{font:700 1.3rem var(--fd);color:var(--ink);margin:.2rem 0}
+.big{font:700 3.2rem var(--fd);color:var(--deep);line-height:1.2}
+.err{color:var(--bad);font-size:.9rem;text-align:center;min-height:1.4em}
+.note{font-size:.84rem;color:var(--muted)}
+.ov{position:fixed;inset:0;background:rgba(10,30,36,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.dlg{background:#fff;border-radius:20px;padding:20px;max-width:360px;width:100%;text-align:center}
+.dlg .row{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.ghost{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px 20px;font:700 1rem var(--fd);color:var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="top"><b>اختبار المستوى الأول</b><span class="prog" id="prog" hidden></span><a href="index.html">المختبر</a></div>
+<div class="wrap" id="app"><p class="note" style="text-align:center">جارٍ التحميل…</p></div>
+<script>
+var URL_='https://irhzjasfkotqlctstgyw.supabase.co',KEY_='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlyaHpqYXNma290cWxjdHN0Z3l3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyOTExNDksImV4cCI6MjExMDg2NzE0OX0.pK694weHk2VM_Lvg5axzMYllQOGcBh2F9OKMhq4_ogw';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return null;}}
+function rpc(n,a){return fetch(URL_+'/rest/v1/rpc/tj_'+n,{method:'POST',headers:{apikey:KEY_,Authorization:'Bearer '+KEY_,'Content-Type':'application/json'},body:JSON.stringify(a||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||'ERR');return j;});});}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function fmt(s){return esc(s).replace(/﴿([^﴾]*)﴾/g,'<span class="qr">﴿$1﴾</span>');}
+function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function when(d){return new Date(d).toLocaleString('ar-SA-u-nu-arab',{timeZone:'Asia/Riyadh',weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});}
+function local(d){return new Date(d).toLocaleTimeString('ar-SA-u-nu-arab',{hour:'numeric',minute:'2-digit'});}
+var LESSON={mabadi:'التجويد ومبادئه',maratib:'مراتب القراءة',noon:'النون الساكنة والتنوين',meem:'الميم الساكنة',madd:'المدود'};
+var TOK=ls('lab-token'),ADM=ls('lab-admin'),app=document.getElementById('app'),prog=document.getElementById('prog');
+/* ترتيب ثابت لكل طالبة */
+function rng(seed){var h=2166136261;for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619);}return function(){h^=h<<13;h^=h>>>17;h^=h<<5;return ((h>>>0)%100000)/100000;};}
+function shuffle(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function msg(title,body){app.innerHTML='';var m=E('div','msg','<h2>'+title+'</h2>'+(body||''));app.appendChild(m);return m;}
+
+if(!TOK&&ADM)preview();else if(!TOK)msg('سجِّلي دخولك أولًا','<p>الاختبار لطالبات مختبر التجويد فقط.</p><p><a href="index.html">الذهاب لتسجيل الدخول ‹</a></p>');else load();
+
+function load(){
+  rpc('exam_get',{p_token:TOK}).then(function(r){
+    var e=r.exam;if(!e)return msg('لا يوجد اختبار الآن','<p>سيظهر هنا عند موعده بإذن الله 🌸</p>');
+    if(r.sub)return done(e,r.sub.score,r.sub.total);
+    if(e.state==='soon')return msg(e.title,'<p>يفتح الاختبار <b>'+when(e.open_at)+'</b> بتوقيت مكة<br><span class="note">(الساعة '+local(e.open_at)+' بتوقيتكِ)</span></p><p>ويُقفل '+when(e.close_at)+' بتوقيت مكة<br><span class="note">(الساعة '+local(e.close_at)+' بتوقيتكِ)</span></p><p class="note">محاولة واحدة فقط، فاستعدِّي جيدًا 🌿</p>');
+    if(e.state==='closed')return msg('انتهى وقت الاختبار','<p>أُقفل الاختبار '+when(e.close_at)+' بتوقيت مكة.</p>');
+    form(e);
+  }).catch(function(x){if(/SESSION/.test(x.message))msg('انتهت جلستكِ','<p><a href="index.html">سجِّلي الدخول من جديد ‹</a></p>');else msg('تعذَّر الاتصال','<p>تأكدي من الإنترنت ثم حدِّثي الصفحة.</p>');});
+}
+function done(e,sc,tot){prog.hidden=true;var m=msg('تمَّ تسليم اختباركِ 🌸','<div class="big">'+ar(sc)+' <span style="font-size:1.4rem;color:var(--muted)">من '+ar(tot)+'</span></div><p>بارك الله فيكِ، وجزاكِ خيرًا على حضوركِ وصبركِ ♥</p><p><a href="index.html">العودة إلى المختبر ‹</a></p>');}
+
+function form(e){
+  var key='lab-exam-'+e.id,draft={};try{draft=JSON.parse(ls(key)||'{}');}catch(x){}
+  var r=rng(TOK+':'+e.id),Q=e.questions,head=Q.filter(function(q){return !q.l&&q.id!=='fb';}),fb=Q.filter(function(q){return q.id==='fb';}),G=shuffle(Q.filter(function(q){return q.l;}),r);
+  app.innerHTML='';
+  app.appendChild(E('div','hero','<small>مختبر التجويد</small><h1>'+esc(e.title)+'</h1><p>'+ar(G.length)+' سؤالًا · محاولة واحدة · الوقت مفتوح حتى '+when(e.close_at)+' بتوقيت مكة <span style="opacity:.8">(الساعة '+local(e.close_at)+' بتوقيتكِ)</span></p><p>الأسئلة المعلَّمة بـ <b style="color:#ffb3a8">*</b> إجبارية. إجاباتكِ تُحفظ في جهازكِ حتى تسلِّمي.</p>'));
+  var n=0,cards={};
+  function save(){ls(key,JSON.stringify(draft));count();}
+  function count(){var a=G.filter(function(q){return draft[q.id]!=null;}).length;prog.hidden=false;prog.textContent='أجبتِ '+ar(a)+' من '+ar(G.length);}
+  function card(q,num){var c=E('div','qc');cards[q.id]=c;
+    c.appendChild(E('div','qt',(num?'<span class="qn">'+ar(num)+'</span>':'')+fmt(q.q)+(q.req?' <span class="req">*</span>':'')+(q.l?'<span class="tag">'+LESSON[q.l]+'</span>':'')));
+    if(q.t==='text'){var t=E(q.long?'textarea':'input','in');if(!q.long)t.type='text';t.value=draft[q.id]||'';t.oninput=function(){draft[q.id]=t.value;c.classList.remove('miss');save();};c.appendChild(t);}
+    else if(q.t==='multi'){var o=E('div','ops');var cur=draft[q.id]||[];q.o.forEach(function(x){var l=E('label','op');var i=E('input');i.type='checkbox';i.checked=cur.indexOf(x)>-1;i.onchange=function(){var v=(draft[q.id]||[]).filter(function(y){return y!==x;});if(i.checked)v.push(x);draft[q.id]=v.length?v:null;c.classList.remove('miss');save();};l.appendChild(i);l.appendChild(E('span',null,esc(x)));o.appendChild(l);});c.appendChild(E('p','note','اختاري كل ما ينطبق'));c.appendChild(o);}
+    else{var ord=q.t==='tf'?[0,1]:shuffle(q.o.map(function(x,k){return k;}),r);var o2=E('div','ops'+(q.t==='tf'?' two':''));ord.forEach(function(k){var l=E('label','op');var i=E('input');i.type='radio';i.name=q.id;i.checked=draft[q.id]===k;i.onchange=function(){draft[q.id]=k;c.classList.remove('miss');save();};l.appendChild(i);l.appendChild(E('span',null,fmt(q.o[k])));o2.appendChild(l);});c.appendChild(o2);}
+    app.appendChild(c);}
+  head.forEach(function(q){card(q,0);});
+  G.forEach(function(q,i){card(q,i+1);});
+  fb.forEach(function(q){card(q,0);});
+  var err=E('p','err');app.appendChild(err);
+  var bar=E('div','send');var btn=E('button','cta','تسليم الاختبار');bar.appendChild(btn);document.body.appendChild(bar);count();
+  btn.onclick=function(){err.textContent='';
+    var miss=Q.filter(function(q){if(!q.req)return false;var v=draft[q.id];return q.t==='text'?!(v&&v.trim().length>=2):!(v&&v.length);});
+    if(miss.length){miss.forEach(function(q){cards[q.id].classList.add('miss');});cards[miss[0].id].scrollIntoView({behavior:'smooth',block:'center'});err.textContent='أكملي الأسئلة الإجبارية المعلَّمة بالأحمر';return;}
+    var left=G.filter(function(q){return draft[q.id]==null;});
+    var d=E('div','ov','<div class="dlg"><h3 style="font-family:var(--fd);margin:.2rem 0">تسليم الاختبار؟</h3><p>'+(left.length?'بقي <b style="color:var(--bad)">'+ar(left.length)+'</b> بلا إجابة، وتُحسب خطأ.':'أجبتِ على كل الأسئلة 🌸')+'<br>لا يمكن التعديل بعد التسليم.</p><div class="row"><button class="cta" id="ok">تسليم</button><button class="ghost" id="no">رجوع</button></div></div>');document.body.appendChild(d);
+    d.querySelector('#no').onclick=function(){d.remove();if(left.length)cards[left[0].id].scrollIntoView({behavior:'smooth',block:'center'});};
+    d.querySelector('#ok').onclick=function(){d.remove();btn.disabled=true;btn.textContent='جارٍ التسليم…';
+      var ans={};Q.forEach(function(q){var v=draft[q.id];if(v==null)return;ans[q.id]=q.t==='text'?String(v).trim().slice(0,3000):v;});
+      rpc('exam_submit',{p_token:TOK,p_exam:e.id,p_answers:ans}).then(function(res){
+        if(res.ok){ls(key,null);bar.remove();window.scrollTo(0,0);return done(e,res.score,res.total);}
+        if(res.error==='DONE'){bar.remove();return load();}
+        if(res.error==='CLOSED'){bar.remove();return msg('انتهى وقت الاختبار','<p>عذرًا، أُقفل الاختبار قبل التسليم.</p>');}
+        if(res.error==='REQ'&&cards[res.q]){cards[res.q].classList.add('miss');cards[res.q].scrollIntoView({behavior:'smooth',block:'center'});err.textContent='أكملي هذا السؤال الإجباري';}
+        else err.textContent='تعذَّر التسليم، حاولي مرة أخرى';
+        btn.disabled=false;btn.textContent='تسليم الاختبار';
+      }).catch(function(){err.textContent='تعذَّر الاتصال، إجاباتكِ محفوظة في جهازكِ، حاولي مرة أخرى';btn.disabled=false;btn.textContent='تسليم الاختبار';});};
+  };
+}
+
+/* معاينة المعلمة: الأسئلة بترتيبها الأصلي مع الإجابة الصحيحة */
+function preview(){
+  rpc('admin_exam',{p_token:ADM}).then(function(r){var e=r.exam;if(!e)return msg('لا يوجد اختبار');
+    app.innerHTML='';app.appendChild(E('div','hero','<small>معاينة المعلمة</small><h1>'+esc(e.title)+'</h1><p>يفتح '+when(e.open_at)+' ويُقفل '+when(e.close_at)+' بتوقيت مكة.</p><p>الإجابة الصحيحة باللون الأخضر. البنات يرين الأسئلة والخيارات بترتيب مختلف لكل واحدة.</p>'));
+    var n=0;e.questions.forEach(function(q){var c=E('div','qc');var num=q.l?++n:0;
+      c.appendChild(E('div','qt',(num?'<span class="qn">'+ar(num)+'</span>':'')+fmt(q.q)+(q.req?' <span class="req">*</span>':'')+(q.l?'<span class="tag">'+LESSON[q.l]+'</span>':'<span class="tag">بلا درجة</span>')));
+      if(q.o){var o=E('div','ops'+(q.t==='tf'?' two':''));q.o.forEach(function(x,k){o.appendChild(E('div','op'+(q.a===k?' right':''),fmt(x)));});c.appendChild(o);}
+      else c.appendChild(E('p','note','إجابة كتابية'));
+      app.appendChild(c);});
+  }).catch(function(){msg('تعذَّر التحميل','<p>سجِّلي الدخول في لوحة المعلمة ثم ارجعي.</p>');});
+}
+</script>
+</body>
+</html>

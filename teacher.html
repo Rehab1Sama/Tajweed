@@ -115,11 +115,11 @@ function render(){
   var w=E('div','wrap');app.appendChild(w);
   var hd=H('<div class="hd"><span class="logo"></span><div><h1>لوحة المعلمة</h1><small>مختبر التجويد</small></div><span class="sp"></span><a class="btn gold" href="index.html" style="text-decoration:none">الدروس والألعاب</a><button class="btn sec" id="rf">↻</button></div>');
   hd.querySelector('#rf').onclick=function(){load().then(render);};w.appendChild(hd);
-  var tabs=E('div','tabs');[['over','نظرة عامة'],['girls','البنات'],['listen','الاستماع'],['hw','الواجبات والاختبارات'],['games','الألعاب'],['qs','الأسئلة الصعبة'],['set','الإعدادات']].forEach(function(t){
+  var tabs=E('div','tabs');[['over','نظرة عامة'],['girls','البنات'],['listen','الاستماع'],['hw','الواجبات والاختبارات'],['exam','الاختبار والدرجات'],['games','الألعاب'],['qs','الأسئلة الصعبة'],['set','الإعدادات']].forEach(function(t){
     var b=E('button','tab',t[1]);b.setAttribute('aria-selected',TAB===t[0]);b.onclick=function(){TAB=t[0];render();};tabs.appendChild(b);});
   w.appendChild(tabs);
   setTimeout(function(){var sb=tabs.querySelector('[aria-selected="true"]');if(sb)sb.scrollIntoView({inline:'center',block:'nearest'});},0);
-  var V={over:vOver,girls:vGirls,listen:vListen,hw:vHw,games:vGames,qs:vQs,set:vSet}[TAB];V(w);
+  var V={over:vOver,girls:vGirls,listen:vListen,hw:vHw,exam:vExam,games:vGames,qs:vQs,set:vSet}[TAB];V(w);
 }
 function boot(){app.innerHTML='<div class="login"><p class="muted">جارٍ التحميل…</p></div>';load().then(render).catch(function(){render();});}
 /* ===== نظرة عامة ===== */
@@ -275,6 +275,40 @@ function vGames(w){
     G.rows.filter(function(r){return (!q||r.name.indexOf(q)>-1)&&(!gg||r.game===gg);}).forEach(function(r){var p=pct(r.best,r.max);t.appendChild(TR('<tr><td>'+esc(r.name)+'</td><td>'+esc(gname(r.game))+'</td><td><b style="color:'+colorFor(Math.min(100,p))+'">'+ar(r.best)+'</b> / '+ar(r.max)+'</td><td>'+ar(r.plays)+'</td></tr>'));});
     box.appendChild(t);}
   tb.querySelector('input').oninput=fill;tb.querySelector('select').onchange=fill;fill();w.appendChild(c2);
+}
+/* ===== الاختبار والدرجات النهائية ===== */
+function vExam(w){
+  var box=E('div');box.textContent='جارٍ التحميل…';w.appendChild(box);
+  Promise.all([rpc('admin_exam',{p_token:TOK}),rpc('admin_final',{p_token:TOK})]).then(function(r){
+    var X=r[0],F=r[1]||[];box.innerHTML='';
+    function mk(d){return new Date(d).toLocaleString('ar-SA-u-nu-arab',{timeZone:'Asia/Riyadh',weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});}
+    var c=E('div','card');c.appendChild(E('h2',null,'الاختبار'));
+    if(!X.exam){c.appendChild(E('p','muted','لا يوجد اختبار حاليًّا.'));box.appendChild(c);}
+    else{var e=X.exam,subs=X.subs||[],G=e.questions.filter(function(q){return q.a!=null;});
+      c.appendChild(H('<p><b>'+esc(e.title)+'</b><br><span class="muted">يفتح: '+mk(e.open_at)+' بتوقيت مكة<br>يُقفل: '+mk(e.close_at)+' بتوقيت مكة<br>'+ar(G.length)+' سؤالًا بالدرجات · محاولة واحدة · تظهر للبنت درجتها فقط</span></p>'));
+      c.appendChild(H('<p><a class="btn gold" style="text-decoration:none;display:inline-block" href="exam.html">معاينة الأسئلة والإجابات ‹</a></p>'));
+      c.appendChild(H('<p>سلَّمت: <b>'+ar(subs.length)+'</b> بنتًا'+(subs.length?' · المتوسط: <b>'+ar(Math.round(subs.reduce(function(a,b){return a+b.score;},0)/subs.length*10)/10)+'</b> من '+ar(G.length):'')+'</p>'));
+      box.appendChild(c);
+      if(subs.length){
+        var c3=E('div','card');c3.appendChild(E('h2',null,'نسبة الإجابة الصحيحة لكل سؤال'));var t3=H('<table><tr><th>السؤال</th><th>الصحيح</th></tr></table>');
+        G.forEach(function(q,i){var ok=subs.filter(function(s){return s.answers[q.id]===q.a;}).length,p=pct(ok,subs.length);t3.appendChild(TR('<tr><td>'+ar(i+1)+'. '+esc(q.q)+'</td><td><b style="color:'+colorFor(p)+'">'+ar(p)+'٪</b></td></tr>'));});
+        c3.appendChild(t3);box.appendChild(c3);
+        var c4=E('div','card');c4.appendChild(E('h2',null,'إجابات البنات'));
+        subs.slice().reverse().forEach(function(s){var d=H('<details style="border-top:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer"><b>'+esc(s.answers.name||s.account)+'</b> <span class="muted">('+esc(s.account)+(s.circle?' · '+esc(s.circle):'')+')</span> — '+ar(s.score)+' / '+ar(s.total)+'</summary></details>');
+          d.appendChild(H('<p class="muted" style="margin:.4rem 0">الدروس التي استمعت لها: '+esc((s.answers.lessons||[]).join('، '))+'</p>'));
+          d.appendChild(H('<p style="margin:.4rem 0;white-space:pre-wrap">رأيها: '+esc(s.answers.fb||'')+'</p>'));
+          var wr=G.filter(function(q){return s.answers[q.id]!==q.a;});
+          if(wr.length)d.appendChild(H('<p class="muted" style="margin:.4rem 0">أخطأت في: '+wr.map(function(q){return ar(G.indexOf(q)+1);}).join('، ')+'</p>'));
+          c4.appendChild(d);});
+        box.appendChild(c4);}
+    }
+    var c2=E('div','card');c2.appendChild(E('h2',null,'الدرجة النهائية'));c2.appendChild(E('p','muted','الحضور ٣٠٪ من تأكيدات الاستماع لدروس المستوى الأول الخمسة · الواجبات ١٠٪ (واجبان، لكل واحد ٥) · الاختبار ٦٠٪. من لم تسلِّم شيئًا يُحسب لها صفر فيه.'));
+    var tb=H('<div class="toolbar"><input class="in" placeholder="بحث بالاسم"></div>');c2.appendChild(tb);var hold=E('div');c2.appendChild(hold);
+    function fill(){var q=tb.querySelector('input').value.trim();hold.innerHTML='';var t=H('<table><tr><th>البنت</th><th>الحضور</th><th>الواجبات</th><th>الاختبار</th><th>النهائية</th></tr></table>');
+      F.filter(function(x){return !q||x.name.indexOf(q)>-1;}).forEach(function(x){t.appendChild(TR('<tr><td>'+esc(x.name)+(x.circle?'<br><small class="muted">'+esc(x.circle)+'</small>':'')+'</td><td>'+ar(x.listens)+' / ٥</td><td>'+ar(x.hw)+' / ١٠</td><td>'+(x.exam==null?'—':ar(x.exam)+' / ٣٥')+'</td><td><b style="color:'+colorFor(Math.round(x.final))+'">'+ar(x.final)+'٪</b></td></tr>'));});
+      hold.appendChild(t);}
+    tb.querySelector('input').oninput=fill;fill();box.appendChild(c2);
+  }).catch(function(e){console.error(e);box.textContent='تعذَّر التحميل';});
 }
 /* ===== الأسئلة الصعبة ===== */
 function vQs(w){var c=E('div','card');c.appendChild(E('h2',null,'الأسئلة التي تخطئ فيها البنات أكثر'));c.appendChild(E('p','muted','من البوابات وبنك الأسئلة والواجبات، للبنات المفعَّلات فقط.'));qList(c,DATA.missed);w.appendChild(c);}
