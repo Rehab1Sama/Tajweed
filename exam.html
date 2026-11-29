@@ -89,12 +89,12 @@ function form(e){
   var key='lab-exam-'+e.id,draft={};try{draft=JSON.parse(ls(key)||'{}');}catch(x){}
   var r=rng(TOK+':'+e.id),Q=e.questions,head=Q.filter(function(q){return !q.l&&q.id!=='fb';}),fb=Q.filter(function(q){return q.id==='fb';}),G=shuffle(Q.filter(function(q){return q.l;}),r);
   app.innerHTML='';
-  app.appendChild(E('div','hero','<small>مختبر التجويد</small><h1>'+esc(e.title)+'</h1><p>'+ar(G.length)+' سؤالًا · محاولة واحدة · الوقت مفتوح حتى '+when(e.close_at)+' بتوقيت مكة <span style="opacity:.8">(الساعة '+local(e.close_at)+' بتوقيتكِ)</span></p><p>الأسئلة المعلَّمة بـ <b style="color:#ffb3a8">*</b> إجبارية. إجاباتكِ تُحفظ في جهازكِ حتى تسلِّمي.</p>'));
+  app.appendChild(E('div','hero','<small>مختبر التجويد</small><h1>'+esc(e.title)+'</h1><p>'+ar(G.length)+' سؤالًا · محاولة واحدة · الوقت مفتوح حتى '+when(e.close_at)+' بتوقيت مكة <span style="opacity:.8">(الساعة '+local(e.close_at)+' بتوقيتكِ)</span></p><p>كل الأسئلة إجبارية، ولا يُقبل التسليم قبل حلِّها كلها. إجاباتكِ تُحفظ في جهازكِ حتى تسلِّمي.</p>'));
   var n=0,cards={};
   function save(){ls(key,JSON.stringify(draft));count();}
   function count(){var a=G.filter(function(q){return draft[q.id]!=null;}).length;prog.hidden=false;prog.textContent='أجبتِ '+ar(a)+' من '+ar(G.length);}
   function card(q,num){var c=E('div','qc');cards[q.id]=c;
-    c.appendChild(E('div','qt',(num?'<span class="qn">'+ar(num)+'</span>':'')+fmt(q.q)+(q.req?' <span class="req">*</span>':'')+(q.l?'<span class="tag">'+LESSON[q.l]+'</span>':'')));
+    c.appendChild(E('div','qt',(num?'<span class="qn">'+ar(num)+'</span>':'')+fmt(q.q)+((q.req||q.l)?' <span class="req">*</span>':'')+(q.l?'<span class="tag">'+LESSON[q.l]+'</span>':'')));
     if(q.t==='text'){var t=E(q.long?'textarea':'input','in');if(!q.long)t.type='text';t.value=draft[q.id]||'';t.oninput=function(){draft[q.id]=t.value;c.classList.remove('miss');save();};c.appendChild(t);}
     else if(q.t==='multi'){var o=E('div','ops');var cur=draft[q.id]||[];q.o.forEach(function(x){var l=E('label','op');var i=E('input');i.type='checkbox';i.checked=cur.indexOf(x)>-1;i.onchange=function(){var v=(draft[q.id]||[]).filter(function(y){return y!==x;});if(i.checked)v.push(x);draft[q.id]=v.length?v:null;c.classList.remove('miss');save();};l.appendChild(i);l.appendChild(E('span',null,esc(x)));o.appendChild(l);});c.appendChild(E('p','note','اختاري كل ما ينطبق'));c.appendChild(o);}
     else{var ord=q.t==='tf'?[0,1]:shuffle(q.o.map(function(x,k){return k;}),r);var o2=E('div','ops'+(q.t==='tf'?' two':''));ord.forEach(function(k){var l=E('label','op');var i=E('input');i.type='radio';i.name=q.id;i.checked=draft[q.id]===k;i.onchange=function(){draft[q.id]=k;c.classList.remove('miss');save();};l.appendChild(i);l.appendChild(E('span',null,fmt(q.o[k])));o2.appendChild(l);});c.appendChild(o2);}
@@ -105,18 +105,18 @@ function form(e){
   var err=E('p','err');app.appendChild(err);
   var bar=E('div','send');var btn=E('button','cta','تسليم الاختبار');bar.appendChild(btn);document.body.appendChild(bar);count();
   btn.onclick=function(){err.textContent='';
-    var miss=Q.filter(function(q){if(!q.req)return false;var v=draft[q.id];return q.t==='text'?!(v&&v.trim().length>=2):!(v&&v.length);});
-    if(miss.length){miss.forEach(function(q){cards[q.id].classList.add('miss');});cards[miss[0].id].scrollIntoView({behavior:'smooth',block:'center'});err.textContent='أكملي الأسئلة الإجبارية المعلَّمة بالأحمر';return;}
+    var miss=Q.filter(function(q){if(!q.req&&!q.l)return false;var v=draft[q.id];if(q.l)return v==null;return q.t==='text'?!(v&&v.trim().length>=2):!(v&&v.length);});
+    if(miss.length){miss.forEach(function(q){cards[q.id].classList.add('miss');});cards[miss[0].id].scrollIntoView({behavior:'smooth',block:'center'});err.textContent='بقي '+ar(miss.length)+' بلا إجابة، وكل الأسئلة إجبارية. أكملي المعلَّم بالأحمر';return;}
     var left=G.filter(function(q){return draft[q.id]==null;});
-    var d=E('div','ov','<div class="dlg"><h3 style="font-family:var(--fd);margin:.2rem 0">تسليم الاختبار؟</h3><p>'+(left.length?'بقي <b style="color:var(--bad)">'+ar(left.length)+'</b> بلا إجابة، وتُحسب خطأ.':'أجبتِ على كل الأسئلة 🌸')+'<br>لا يمكن التعديل بعد التسليم.</p><div class="row"><button class="cta" id="ok">تسليم</button><button class="ghost" id="no">رجوع</button></div></div>');document.body.appendChild(d);
-    d.querySelector('#no').onclick=function(){d.remove();if(left.length)cards[left[0].id].scrollIntoView({behavior:'smooth',block:'center'});};
+    var d=E('div','ov','<div class="dlg"><h3 style="font-family:var(--fd);margin:.2rem 0">تسليم الاختبار؟</h3><p>أجبتِ على كل الأسئلة 🌸<br>لا يمكن التعديل بعد التسليم.</p><div class="row"><button class="cta" id="ok">تسليم</button><button class="ghost" id="no">رجوع</button></div></div>');document.body.appendChild(d);
+    d.querySelector('#no').onclick=function(){d.remove();};
     d.querySelector('#ok').onclick=function(){d.remove();btn.disabled=true;btn.textContent='جارٍ التسليم…';
       var ans={};Q.forEach(function(q){var v=draft[q.id];if(v==null)return;ans[q.id]=q.t==='text'?String(v).trim().slice(0,3000):v;});
       rpc('exam_submit',{p_token:TOK,p_exam:e.id,p_answers:ans}).then(function(res){
         if(res.ok){ls(key,null);bar.remove();window.scrollTo(0,0);return done(e,res.score,res.total);}
         if(res.error==='DONE'){bar.remove();return load();}
         if(res.error==='CLOSED'){bar.remove();return msg('انتهى وقت الاختبار','<p>عذرًا، أُقفل الاختبار قبل التسليم.</p>');}
-        if(res.error==='REQ'&&cards[res.q]){cards[res.q].classList.add('miss');cards[res.q].scrollIntoView({behavior:'smooth',block:'center'});err.textContent='أكملي هذا السؤال الإجباري';}
+        if(res.error==='REQ'&&cards[res.q]){cards[res.q].classList.add('miss');cards[res.q].scrollIntoView({behavior:'smooth',block:'center'});err.textContent='أكملي هذا السؤال، كل الأسئلة إجبارية';}
         else err.textContent='تعذَّر التسليم، حاولي مرة أخرى';
         btn.disabled=false;btn.textContent='تسليم الاختبار';
       }).catch(function(){err.textContent='تعذَّر الاتصال، إجاباتكِ محفوظة في جهازكِ، حاولي مرة أخرى';btn.disabled=false;btn.textContent='تسليم الاختبار';});};
