@@ -1,6 +1,6 @@
 /* شهادة مختبر التجويد — بسيطة رسمية بورود هادئة — Canvas 2000×1414 */
 (function(){
-var W=2000,H=1414,FT='Amiri',FB='Cairo',FQ='Amiri';
+var W=2000,H=1414,FT='CertAmiri',FB='CertCairo',FQ='CertAmiri';
 var NAVY='#2b376e',NAVY2='#4a5180',GOLD='#bf9b55',GOLD2='#e6d3a6',GOLD3='#a07f3d',GRAY='#8d8fa3',ROSE='#e3a7b6',ROSE2='#f6dde3',ROSED='#c98799',SAGE='#b9cdb9',SAGE2='#93ae97';
 function ar(n){n=String(n).replace(/\.0+$/,'');return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];}).replace('.', '٫');}
 function lg(ctx,x0,y0,x1,y1,st){var g=ctx.createLinearGradient(x0,y0,x1,y1);st.forEach(function(s,i){g.addColorStop(i/(st.length-1),s);});return g;}
@@ -67,7 +67,7 @@ window.drawCertificate=function(canvas,o,logo,title){canvas.width=W;canvas.heigh
   rich(ctx,[['وحصولها على نسبة: ','400 48px '+FB,NAVY2],[ar(o.pct)+'٪','700 56px '+FQ,GOLD3]],cx,940);
   text(ctx,'سائلين الله أن يتقبل منها وينفع بعلمها',cx,1065,'400 44px '+FB,GRAY);
   var d=o.date?new Date(o.date):new Date();
-  var hij=d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'});
+  var hij=o.hijri||d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'});
   text(ctx,'حُررت بتاريخ',m+300,1185,'400 32px '+FB,GRAY);
   ctx.save();ctx.strokeStyle=GOLD2;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(m+190,1203);ctx.lineTo(m+410,1203);ctx.stroke();ctx.restore();text(ctx,hij,m+300,1245,'700 34px '+FB,NAVY2);
   return canvas;};

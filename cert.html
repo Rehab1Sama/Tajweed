@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f3b46">
 <title>شهادتي · مختبر التجويد</title>
 <link rel="icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:wght@400;700&family=Readex+Pro:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;font-family:Cairo,system-ui,sans-serif;color:#16323a;background:#eef3f2;line-height:1.8}
@@ -35,9 +35,9 @@ var app=document.getElementById('app'),TOK=ls('lab-token'),ADM=ls('lab-admin'),q
 function msg(t,b){app.innerHTML='<div class="msg"><h2>'+t+'</h2>'+(b||'')+'</div>';}
 function img(src){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i);};i.onerror=no;i.src=src;});}
 function draw(c){
-  var fonts=['400 48px Cairo','700 48px Cairo','400 42px Amiri','700 56px Amiri'].map(function(f){return document.fonts.load(f);});
+  var fonts=[new FontFace('CertCairo','url(fonts/Cairo.ttf)',{weight:'200 1000'}),new FontFace('CertAmiri','url(fonts/Amiri-Regular.ttf)',{weight:'400'}),new FontFace('CertAmiri','url(fonts/Amiri-Bold.ttf)',{weight:'700'})].map(function(f){return f.load().then(function(x){document.fonts.add(x);return x;});});
   Promise.all([img('cert-logo.png'),img('cert-title.png')].concat(fonts)).then(function(r){
-    var cv=document.getElementById('c');drawCertificate(cv,{name:c.name,pct:c.pct,date:c.date},r[0],r[1]);
+    var cv=document.getElementById('c');drawCertificate(cv,{name:c.name,pct:c.pct,date:c.date,hijri:c.hijri},r[0],r[1]);
     var url=cv.toDataURL('image/jpeg',.92);
     app.innerHTML='<img id="img" alt="الشهادة"><a class="cta" id="dl">تحميل الشهادة</a><p class="note">إن لم يبدأ التحميل، اضغطي على الشهادة مطوَّلًا ثم اختاري «حفظ الصورة» 🌸</p>';
     document.getElementById('img').src=url;var a=document.getElementById('dl');a.href=url;a.download='شهادة-'+(c.name||'مختبر-التجويد').replace(/\s+/g,'-')+'.jpg';
