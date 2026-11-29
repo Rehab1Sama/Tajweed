@@ -83,7 +83,7 @@ function load(){
     form(e);
   }).catch(function(x){if(/SESSION/.test(x.message))msg('انتهت جلستكِ','<p><a href="index.html">سجِّلي الدخول من جديد ‹</a></p>');else msg('تعذَّر الاتصال','<p>تأكدي من الإنترنت ثم حدِّثي الصفحة.</p>');});
 }
-function done(e,sc,tot){prog.hidden=true;var m=msg('تمَّ تسليم اختباركِ 🌸','<div class="big">'+ar(sc)+' <span style="font-size:1.4rem;color:var(--muted)">من '+ar(tot)+'</span></div><p>بارك الله فيكِ، وجزاكِ خيرًا على حضوركِ وصبركِ ♥</p><p><a href="index.html">العودة إلى المختبر ‹</a></p>');}
+function done(e,sc,tot){prog.hidden=true;var m=msg('تمَّ تسليم اختباركِ 🌸','<div class="big">'+ar(sc)+' <span style="font-size:1.4rem;color:var(--muted)">من '+ar(tot)+'</span></div><p style="font-size:1.1rem">أحسن الله إليكِ حبيبة، مُباركٌ وصولكِ عدَّ الأنجم 🌧️🌧️♥️</p><p><a href="index.html">العودة إلى المختبر ‹</a></p>');}
 
 function form(e){
   var key='lab-exam-'+e.id,draft={};try{draft=JSON.parse(ls(key)||'{}');}catch(x){}
