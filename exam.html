@@ -98,6 +98,7 @@ function form(e){
   function card(q,num){var c=E('div','qc');cards[q.id]=c;
     c.appendChild(E('div','qt',(num?'<span class="qn">'+ar(num)+'</span>':'')+fmt(q.q)+((q.req||q.l)?' <span class="req">*</span>':'')+(q.l?'<span class="tag">'+LESSON[q.l]+'</span>':'')));
     if(q.t==='text'){var t=E(q.long?'textarea':'input','in');if(!q.long)t.type='text';t.value=draft[q.id]||'';t.oninput=function(){draft[q.id]=t.value;c.classList.remove('miss');save();};c.appendChild(t);}
+    else if(q.t==='single'){var o0=E('div','ops two');q.o.forEach(function(x){var l=E('label','op');var i=E('input');i.type='radio';i.name=q.id;i.checked=draft[q.id]===x;i.onchange=function(){draft[q.id]=x;c.classList.remove('miss');save();};l.appendChild(i);l.appendChild(E('span',null,esc(x)));o0.appendChild(l);});c.appendChild(o0);}
     else if(q.t==='multi'){var o=E('div','ops');var cur=draft[q.id]||[];q.o.forEach(function(x){var l=E('label','op');var i=E('input');i.type='checkbox';i.checked=cur.indexOf(x)>-1;i.onchange=function(){var v=(draft[q.id]||[]).filter(function(y){return y!==x;});if(i.checked)v.push(x);draft[q.id]=v.length?v:null;c.classList.remove('miss');save();};l.appendChild(i);l.appendChild(E('span',null,esc(x)));o.appendChild(l);});c.appendChild(E('p','note','اختاري كل ما ينطبق'));c.appendChild(o);}
     else{var ord=q.t==='tf'?[0,1]:shuffle(q.o.map(function(x,k){return k;}),r);var o2=E('div','ops'+(q.t==='tf'?' two':''));ord.forEach(function(k){var l=E('label','op');var i=E('input');i.type='radio';i.name=q.id;i.checked=draft[q.id]===k;i.onchange=function(){draft[q.id]=k;c.classList.remove('miss');save();};l.appendChild(i);l.appendChild(E('span',null,fmt(q.o[k])));o2.appendChild(l);});c.appendChild(o2);}
     app.appendChild(c);}
@@ -107,7 +108,7 @@ function form(e){
   var err=E('p','err');app.appendChild(err);
   var bar=E('div','send');var btn=E('button','cta','تسليم الاختبار');bar.appendChild(btn);document.body.appendChild(bar);count();
   btn.onclick=function(){err.textContent='';
-    var miss=Q.filter(function(q){if(!q.req&&!q.l)return false;var v=draft[q.id];if(q.l)return v==null;return q.t==='text'?!(v&&v.trim().length>=2):!(v&&v.length);});
+    var miss=Q.filter(function(q){if(!q.req&&!q.l)return false;var v=draft[q.id];if(q.l)return v==null;if(q.t==='single')return !v;return q.t==='text'?!(v&&v.trim().length>=2):!(v&&v.length);});
     if(miss.length){miss.forEach(function(q){cards[q.id].classList.add('miss');});cards[miss[0].id].scrollIntoView({behavior:'smooth',block:'center'});err.textContent='بقي '+ar(miss.length)+' بلا إجابة، وكل الأسئلة إجبارية. أكملي المعلَّم بالأحمر';return;}
     var left=G.filter(function(q){return draft[q.id]==null;});
     var d=E('div','ov','<div class="dlg"><h3 style="font-family:var(--fd);margin:.2rem 0">تسليم الاختبار؟</h3><p>أجبتِ على كل الأسئلة 🌸<br>لا يمكن التعديل بعد التسليم.</p><div class="row"><button class="cta" id="ok">تسليم</button><button class="ghost" id="no">رجوع</button></div></div>');document.body.appendChild(d);

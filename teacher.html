@@ -287,7 +287,7 @@ function vExam(w){
     else{var e=X.exam,subs=X.subs||[],G=e.questions.filter(function(q){return q.a!=null;});
       c.appendChild(H('<p><b>'+esc(e.title)+'</b><br><span class="muted">يفتح: '+mk(e.open_at)+' بتوقيت مكة<br>يُقفل: '+mk(e.close_at)+' بتوقيت مكة<br>'+ar(G.length)+' سؤالًا بالدرجات · محاولة واحدة · تظهر للبنت درجتها فقط</span></p>'));
       c.appendChild(H('<p><a class="btn gold" style="text-decoration:none;display:inline-block" href="exam.html">معاينة الأسئلة والإجابات ‹</a></p>'));
-      c.appendChild(H('<p>سلَّمت: <b>'+ar(subs.length)+'</b> بنتًا'+(subs.length?' · المتوسط: <b>'+ar(Math.round(subs.reduce(function(a,b){return a+b.score;},0)/subs.length*10)/10)+'</b> من '+ar(G.length):'')+'</p>'));
+      c.appendChild(H('<p>سلَّمت: <b>'+ar(subs.length)+'</b> بنتًا'+(subs.length?' · سبق لهن دراسة التجويد: <b>'+ar(subs.filter(function(x){return x.answers.prior==='نعم';}).length)+'</b>':'')+(subs.length?' · المتوسط: <b>'+ar(Math.round(subs.reduce(function(a,b){return a+b.score;},0)/subs.length*10)/10)+'</b> من '+ar(G.length):'')+'</p>'));
       box.appendChild(c);
       if(subs.length){
         var c3=E('div','card');c3.appendChild(E('h2',null,'نسبة الإجابة الصحيحة لكل سؤال'));var t3=H('<table><tr><th>السؤال</th><th>الصحيح</th></tr></table>');
@@ -295,6 +295,7 @@ function vExam(w){
         c3.appendChild(t3);box.appendChild(c3);
         var c4=E('div','card');c4.appendChild(E('h2',null,'إجابات البنات'));
         subs.slice().reverse().forEach(function(s){var d=H('<details style="border-top:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer"><b>'+esc(s.answers.name||s.account)+'</b> <span class="muted">('+esc(s.account)+(s.circle?' · '+esc(s.circle):'')+')</span> — '+ar(s.score)+' / '+ar(s.total)+'</summary></details>');
+          if(s.answers.prior)d.appendChild(H('<p class="muted" style="margin:.4rem 0">هل سبق لها دراسة التجويد؟ <b>'+esc(s.answers.prior)+'</b></p>'));
           d.appendChild(H('<p class="muted" style="margin:.4rem 0">الدروس التي استمعت لها: '+esc((s.answers.lessons||[]).join('، '))+'</p>'));
           d.appendChild(H('<p style="margin:.4rem 0;white-space:pre-wrap">رأيها: '+esc(s.answers.fb||'')+'</p>'));
           var wr=G.filter(function(q){return s.answers[q.id]!==q.a;});
