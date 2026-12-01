@@ -39,7 +39,7 @@ function draw(c){
   Promise.all([img('cert-logo.png'),img('cert-title.png')].concat(fonts)).then(function(r){
     var cv=document.getElementById('c');drawCertificate(cv,{name:c.name,pct:c.pct,date:c.date,hijri:c.hijri},r[0],r[1]);
     var url=cv.toDataURL('image/jpeg',.92);
-    app.innerHTML='<img id="img" alt="الشهادة"><a class="cta" id="dl">تحميل الشهادة</a><p class="note">'+(OLDAPP?'لتحميل الشهادة حدِّثي تطبيق المختبر من <a href="https://github.com/Rehab1Sama/Tajweed/releases/latest/download/tajweed-lab.apk">هذا الرابط</a>، أو افتحي الموقع من المتصفح، أو صوِّري الشاشة 🌸':APP?'تُحفظ الشهادة في معرض الصور داخل مجلد «مختبر التجويد» 🌸':'إن لم يبدأ التحميل، اضغطي على الشهادة مطوَّلًا ثم اختاري «حفظ الصورة» 🌸')+'</p>';
+    app.innerHTML='<img id="img" alt="الشهادة"><a class="cta" id="dl">تحميل الشهادة</a><p class="note">'+(OLDAPP?'لتحميل الشهادة حدِّثي تطبيق المختبر من <a href="https://github.com/Rehab1Sama/Tajweed/releases/latest/download/tajweed-lab.apk">هذا الرابط</a>، أو افتحي الموقع من المتصفح، أو صوِّري الشاشة 🌸':APP?'تُحفظ الشهادة في معرض الصور داخل مجلد «مختبر التجويد» 🌸':'إن لم يبدأ التحميل، اضغطي على الشهادة مطوَّلًا ثم اختاري «حفظ الصورة» 🌸')+'</p>'+(SID?'':'<p><a class="cta" style="background:#fff;color:#16323a;border:1px solid #d9e2e1;box-shadow:none" href="exam.html#review">راجعي أسئلة الاختبار وإجاباتكِ ‹</a></p>');
     document.getElementById('img').src=url;var a=document.getElementById('dl');a.href=url;a.download='شهادة-'+(c.name||'مختبر-التجويد').replace(/\s+/g,'-')+'.jpg';
   }).catch(function(){msg('تعذَّر تجهيز الشهادة','<p>حدِّثي الصفحة وحاولي مرة أخرى.</p>');});
 }

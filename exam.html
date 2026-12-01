@@ -49,6 +49,17 @@ textarea.in{min-height:110px;resize:vertical}
 .ov{position:fixed;inset:0;background:rgba(10,30,36,.55);display:grid;place-items:center;z-index:50;padding:16px}
 .dlg{background:#fff;border-radius:20px;padding:20px;max-width:360px;width:100%;text-align:center}
 .dlg .row{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.op.wrong{border-color:var(--bad);background:#fdeceb}
+.op .lb{margin-inline-start:auto;font-size:.74rem;font-weight:700;padding:1px 9px;border-radius:999px;white-space:nowrap;background:#fff;color:var(--muted);border:1px solid var(--line)}
+.op.right .lb{color:var(--ok);border-color:#b7dcc4}
+.op.wrong .lb{color:var(--bad);border-color:#efc3be}
+.op.rv{cursor:default}
+.qc.ok{border-color:#b7dcc4}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:0 10px;margin-inline-start:6px}
+.badge.ok{background:#edf8f0;color:var(--ok)}.badge.no{background:#fdeceb;color:var(--bad)}
+.rvbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font:600 .88rem var(--fd);color:var(--ink);cursor:pointer}
+.chip.on{background:var(--deep);border-color:var(--deep);color:#fff}
 .ghost{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px 20px;font:700 1rem var(--fd);color:var(--ink);cursor:pointer}
 </style>
 </head>
@@ -84,7 +95,9 @@ function load(){
     form(e);
   }).catch(function(x){if(/SESSION/.test(x.message))msg('انتهت جلستكِ','<p><a href="index.html">سجِّلي الدخول من جديد ‹</a></p>');else msg('تعذَّر الاتصال','<p>تأكدي من الإنترنت ثم حدِّثي الصفحة.</p>');});
 }
-function done(e,sc,tot){prog.hidden=true;var m=msg('تمَّ تسليم اختباركِ 🌸','<div class="big">'+ar(sc)+' <span style="font-size:1.4rem;color:var(--muted)">من '+ar(tot)+'</span></div><p style="font-size:1.1rem">أحسن الله إليكِ حبيبة، مُباركٌ وصولكِ عدَّ الأنجم 🌧️🌧️♥️</p><p id="certp"></p><p><a href="index.html">العودة إلى المختبر ‹</a></p>');
+function done(e,sc,tot){prog.hidden=true;var m=msg('تمَّ تسليم اختباركِ 🌸','<div class="big">'+ar(sc)+' <span style="font-size:1.4rem;color:var(--muted)">من '+ar(tot)+'</span></div><p style="font-size:1.1rem">أحسن الله إليكِ حبيبة، مُباركٌ وصولكِ عدَّ الأنجم 🌧️🌧️♥️</p><p id="certp"></p><p><button class="ghost" id="revbtn" type="button">راجعي أسئلة الاختبار وإجاباتكِ 📝</button></p><p><a href="index.html">العودة إلى المختبر ‹</a></p>');
+  document.getElementById('revbtn').onclick=function(){review(e,sc,tot);};
+  if(location.hash==='#review')review(e,sc,tot);
   rpc('my_certificate',{p_token:TOK}).then(function(c){if(c.open&&c.eligible){var p=document.getElementById('certp');if(p)p.innerHTML='<a class="cta" style="text-decoration:none;display:inline-block" href="cert.html">شهادتي 🌸</a>';}}).catch(function(){});}
 
 function form(e){
@@ -124,6 +137,40 @@ function form(e){
         btn.disabled=false;btn.textContent='تسليم الاختبار';
       }).catch(function(){err.textContent='تعذَّر الاتصال، إجاباتكِ محفوظة في جهازكِ، حاولي مرة أخرى';btn.disabled=false;btn.textContent='تسليم الاختبار';});};
   };
+}
+
+/* مراجعة الطالبة لأسئلة اختبارها وإجاباتها بعد التسليم */
+function review(e,sc,tot){
+  var b=document.getElementById('revbtn'),old=b?b.textContent:'';if(b){b.disabled=true;b.textContent='جارٍ التحميل…';}
+  function note(t){var p=document.getElementById('revmsg');if(!p&&b){p=E('p','note');p.id='revmsg';b.parentNode.appendChild(p);}if(p)p.textContent=t;}
+  rpc('exam_review',{p_token:TOK}).then(function(r){
+    if(b){b.disabled=false;b.textContent=old;}
+    if(!r.review){note(r.locked==='until_close'?'تظهر المراجعة بعد انتهاء وقت الاختبار ('+when(r.close_at)+' بتوقيت مكة) بإذن الله 🌿':'المراجعة غير متاحة الآن.');return;}
+    showReview(e,r);
+  }).catch(function(){if(b){b.disabled=false;b.textContent=old;}note('تعذَّر تحميل المراجعة، تأكدي من الإنترنت وحاولي مرة أخرى.');});
+}
+function showReview(e,r){
+  prog.hidden=true;app.innerHTML='';window.scrollTo(0,0);
+  var items=r.items||[],wrong=items.filter(function(x){return x.mine!==x.a;}).length;
+  app.appendChild(E('div','hero','<small>مراجعة اختباركِ</small><h1>'+esc(r.title||e.title)+'</h1><p>نتيجتكِ: <b>'+ar(r.score)+'</b> من '+ar(r.total)+(wrong?' · أخطأتِ في '+ar(wrong)+(wrong===1?' سؤال':' أسئلة'):' · أحسنتِ، بلا أخطاء 🌸')+'</p><p style="font-size:.85rem">الأسئلة هنا مرتبة حسب الدروس، وقد يختلف ترتيبها وترتيب الخيارات عمَّا رأيتِه في الاختبار.</p>'));
+  var bar=E('div','rvbar'),all=E('button','chip on','كل الأسئلة ('+ar(items.length)+')'),bad=E('button','chip','أخطائي فقط ('+ar(wrong)+')'),back=E('button','chip','رجوع ‹');
+  all.type=bad.type=back.type='button';
+  bar.appendChild(all);bar.appendChild(bad);bar.appendChild(back);app.appendChild(bar);
+  var cards=[],n=0;
+  items.forEach(function(x){
+    n++;var ok=x.mine===x.a,c=E('div','qc'+(ok?' ok':' miss'));c.dataset.ok=ok?'1':'0';
+    c.appendChild(E('div','qt','<span class="qn">'+ar(n)+'</span>'+fmt(x.q)+(x.l&&LESSON[x.l]?'<span class="tag">'+LESSON[x.l]+'</span>':'')+'<span class="badge '+(ok?'ok':'no')+'">'+(ok?'أصبتِ ✓':(x.mine==null?'بلا إجابة':'أخطأتِ ✗'))+'</span>'));
+    var o=E('div','ops'+(x.t==='tf'?' two':''));
+    (x.o||[]).forEach(function(t,k){
+      var cls='op rv'+(k===x.a?' right':'')+(k===x.mine&&k!==x.a?' wrong':''),lb='';
+      if(k===x.a&&k===x.mine)lb='إجابتكِ · صحيحة';else if(k===x.a)lb='الإجابة الصحيحة';else if(k===x.mine)lb='إجابتكِ';
+      o.appendChild(E('div',cls,'<span>'+fmt(t)+'</span>'+(lb?'<span class="lb">'+lb+'</span>':'')));
+    });
+    c.appendChild(o);app.appendChild(c);cards.push(c);
+  });
+  function filt(only){all.classList.toggle('on',!only);bad.classList.toggle('on',only);cards.forEach(function(c){c.hidden=only&&c.dataset.ok==='1';});}
+  all.onclick=function(){filt(false);};bad.onclick=function(){filt(true);};
+  back.onclick=function(){history.replaceState(null,'',location.pathname+location.search);app.innerHTML='';load();};
 }
 
 /* معاينة المعلمة: الأسئلة بترتيبها الأصلي مع الإجابة الصحيحة */
