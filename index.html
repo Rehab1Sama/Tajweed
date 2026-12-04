@@ -90,6 +90,34 @@ svg.i{width:20px;height:20px;flex:none;vertical-align:middle}
 @media(max-width:480px){.pair.three{grid-template-columns:1fr}}
 .verse{font-family:var(--f-q);font-size:1.3rem;text-align:center;color:var(--ink);background:var(--glass);border-radius:12px;padding:8px}
 .note{font-size:.84rem;color:#7a5a17;background:#fff6df;border-radius:10px;padding:6px 10px;border:1px dashed #e7c47d}
+/* ===== علاقات الحروف ===== */
+.rk4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.rk4>div{background:#fff;border-radius:12px;padding:10px;border:1.5px solid var(--line);border-top:5px solid var(--k);display:flex;flex-direction:column;gap:4px}
+.rk4 b{font-family:var(--f-d);color:var(--ink)}.rk4 span{font-size:.86rem;line-height:1.6}.rk4 em{font-style:normal;margin-top:auto}
+.steps{margin:6px 0;padding-inline-start:24px;line-height:1.9;list-style:arabic-indic}.steps b{color:var(--ink)}
+.sm{font-size:.88rem;color:var(--muted)}
+.grp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.grp span{font-family:var(--f-q);font-size:1.15rem;text-align:center;background:var(--glass);border:1px solid var(--glass2);border-radius:10px;padding:2px 0;color:#0d4c5a}
+.hk{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0}
+.hk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.hk-h b{font-family:var(--f-d);color:var(--ink);font-size:.92rem}
+.hk small,.t7 small{display:block;margin-top:6px;color:var(--muted);font-size:.8rem;line-height:1.6}
+.bd{display:inline-block;flex:none;border-radius:999px;padding:2px 10px;font-size:.74rem;font-weight:700;white-space:nowrap;border:1px solid}
+.bd.w{background:#e6f5ec;color:#1f6b43;border-color:#a9dbbd}
+.bd.j{background:#fdf1d8;color:#8a5a0c;border-color:#ecc77c}
+.bd.z{background:#e7f1f6;color:#1d5468;border-color:#a8cddd}
+.bd.k{background:#f1ecfb;color:#5a4699;border-color:#c9bcef}
+.bd.x{background:#fbeaea;color:#8d3b35;border-color:#e9b6b1}
+.t7{display:grid;gap:6px;margin:8px 0}
+.t7>div{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 40px 8px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.t7 i{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:.78rem;display:grid;place-items:center}
+.t7 b{width:100%;font-family:var(--f-d);color:var(--ink);font-size:.9rem}
+.t7 .exs{flex:1}
+.lnk{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:.84rem}
+.lnk th{background:var(--ink);color:#fff;font-weight:600;padding:6px 4px}
+.lnk td{border-top:1px solid var(--line);padding:6px 4px;text-align:center}
+.lnk td.ex{white-space:normal}
+.hk-r{margin-top:6px;font-size:.88rem}
 /* ===== منضدة التجربة ===== */
 .tool{position:relative;background:#fff;border-radius:16px;box-shadow:var(--sh);padding:14px;margin:12px 0;border-top:6px solid #b9c6ca}
 .tool::before{content:"";position:absolute;top:-6px;left:16px;right:16px;height:2px;background:rgba(255,255,255,.7)}
@@ -404,23 +432,32 @@ var LESSONS=[
 
 {id:'alaqat',lvl:2,title:'علاقات الحروف',sub:'المتماثلان والمتجانسان والمتقاربان والمتباعدان',tool:'relations',
  sec:[
-  {h:'أنواع العلاقات',b:'<p>إذا التقى حرفان في الخط واللفظ، فعلاقتهما واحدة من أربع:</p><div class="rule"><b>المتماثلان:</b> اتفقا مخرجًا وصفة، كالباءين والدالين.</div><div class="rule"><b>المتجانسان:</b> اتفقا مخرجًا واختلفا صفة، كالتاء والطاء.</div><div class="rule"><b>المتقاربان:</b> تقاربا مخرجًا أو صفة، كاللام والراء.</div><div class="rule"><b>المتباعدان:</b> تباعدا مخرجًا واختلفا صفة، كالنون والعين.</div>'},
-  {h:'الصغير والكبير والمطلق',b:'<div class="rule"><b>الصغير:</b> الأول ساكن والثاني متحرك.</div><div class="rule"><b>الكبير:</b> الحرفان متحركان.</div><div class="rule"><b>المطلق:</b> الأول متحرك والثاني ساكن.</div>'},
-  {h:'الأحكام لحفص',b:'<div class="rule"><b>المتماثلان الصغير:</b> يجب الإدغام: <span class="ex">اضْرِبْ بِعَصَاكَ</span> <span class="ex">يُدْرِكْكُمْ</span> <span class="ex">قَدْ دَخَلُوا</span><br>إلا إذا كان الأول حرف مد فيُظهر: <span class="ex">قَالُوا وَهُمْ</span> <span class="ex">فِي يَوْمٍ</span></div><div class="rule"><b>المتجانسان الصغير:</b> يُدغم في هذه المواضع، ويُظهر في غيرها:<br>الدال في التاء: <span class="ex">قَدْ تَبَيَّنَ</span> · التاء في الدال: <span class="ex">أَثْقَلَتْ دَعَوَا</span><br>التاء في الطاء: <span class="ex">قَالَتْ طَائِفَةٌ</span> · الطاء في التاء (إدغام ناقص): <span class="ex">بَسَطْتَ</span> <span class="ex">أَحَطْتُ</span><br>الثاء في الذال: <span class="ex">يَلْهَثْ ذَلِكَ</span> · الذال في الظاء: <span class="ex">إِذْ ظَلَمُوا</span><br>الباء في الميم: <span class="ex">ارْكَبْ مَعَنَا</span></div><div class="rule"><b>المتقاربان الصغير:</b> يُدغم في: اللام في الراء: <span class="ex">قُلْ رَبِّ</span> <span class="ex">بَلْ رَفَعَهُ</span>، والقاف في الكاف: <span class="ex">أَلَمْ نَخْلُقْكُمْ</span>، والنون الساكنة في «يرملون». ويُظهر في غيرها. ويُستثنى السكت في <span class="ex">بَلْ ۜ رَانَ</span></div><div class="rule"><b>الكبير والمطلق والمتباعدان:</b> الإظهار، إلا كلمات مخصوصة كـ<span class="ex">تَأْمَنَّا</span> بالإدغام مع الإشمام أو الروم.</div><p class="note">⚑ في «نخلقكم» الإدغام الكامل هو المقدَّم، ويُروى الناقص.</p>'}
+  {h:'ما العلاقة بين حرفين؟',b:'<p>حين يلتقي حرفان في النطق، ننظر إلى مخرجيهما وصفاتهما، فتكون العلاقة بينهما واحدة من أربع:</p><div class="rk4"><div style="--k:#7fd1b0"><b>المتماثلان</b><span>حرف واحد تكرَّر؛ فالمخرج واحد والصفات واحدة.</span><em><span class="lt">ب</span> <span class="lt">ب</span></em></div><div style="--k:#e3a33b"><b>المتجانسان</b><span>يخرجان من موضع واحد، لكن تفرِّق بينهما بعض الصفات.</span><em><span class="lt">ت</span> <span class="lt">ط</span></em></div><div style="--k:#a99be0"><b>المتقاربان</b><span>بينهما قُرب: في المخرج والصفات معًا، أو في المخرج وحده، أو في الصفات وحدها.</span><em><span class="lt">ل</span> <span class="lt">ر</span></em></div><div style="--k:#9fb0b5"><b>المتباعدان</b><span>مخرجاهما بعيدان، وصفاتهما مختلفة.</span><em><span class="lt">ن</span> <span class="lt">ء</span></em></div></div>'},
+  {h:'كيف تكتشفين العلاقة بنفسكِ؟',b:'<ol class="steps"><li>انطقي الحرفين الملتقيين، وانتبهي للنطق لا للرسم فقط.</li><li>هل هما الحرف نفسه؟ إذن <b>متماثلان</b>.</li><li>إن اختلفا: هل يخرجان من الموضع نفسه؟ إذن <b>متجانسان</b>.</li><li>إن اختلف المخرج: هل المخرجان متجاوران، أو الصفات متشابهة؟ إذن <b>متقاربان</b>.</li><li>وإن لم يكن شيء من ذلك، فهما <b>متباعدان</b>.</li></ol><p class="sm">الحروف التي تشترك في مخرج واحد (وكل اثنين منها متجانسان):</p><div class="grp"><span>ء هـ</span><span>ع ح</span><span>غ خ</span><span>ج ش ي</span><span>ط د ت</span><span>ظ ذ ث</span><span>ص ز س</span><span>ب م و</span></div><p class="note">الياء والواو هنا غير المدِّيَّتين. أما ق، ك، ض، ل، ن، ر، ف فلكل حرف منها مخرج مستقل.</p>'},
+  {h:'الصغير والكبير والمطلق',b:'<p>بعد معرفة العلاقة، ننظر إلى حركة الحرفين:</p><div class="pair three"><div><b>الصغير</b><span>الأول ساكن، والثاني متحرك.</span><div class="exs"><span class="ex">قَدْ دَخَلُوا</span></div></div><div><b>الكبير</b><span>الحرفان متحركان.</span><div class="exs"><span class="ex">مَنَاسِكَكُمْ</span></div></div><div><b>المطلق</b><span>الأول متحرك، والثاني ساكن.</span><div class="exs"><span class="ex">شَقَقْنَا</span></div></div></div><p class="note">قاعدة تختصر الباب: الإدغام عند حفص يكون في <b>الصغير</b> غالبًا، أما الكبير والمطلق فالأصل فيهما الإظهار، إلا كلمات محفوظة.</p>'},
+  {h:'أحكام المتماثلين',b:'<div class="hk"><div class="hk-h"><b>الصغير</b><span class="bd w">إدغام واجب</span></div><div class="exs"><span class="ex">اضْرِبْ بِعَصَاكَ</span><span class="ex">قَدْ دَخَلُوا</span><span class="ex">يُدْرِكْكُمْ</span><span class="ex">مِنْ نِعْمَةٍ</span><span class="ex">لَهُمْ مَا</span></div><small>يُنطق الحرفان حرفًا واحدًا مشدَّدًا.</small></div><div class="hk"><div class="hk-h"><b>إذا كان الأول حرف مد</b><span class="bd z">إظهار واجب</span></div><div class="exs"><span class="ex">قَالُوا وَهُمْ</span><span class="ex">فِي يَوْمٍ</span><span class="ex">الَّذِي يُوَسْوِسُ</span></div><small>لا يُدغم حرف المد، حتى لا يذهب المد.</small></div><div class="hk"><div class="hk-h"><b>هاء السكت في الحاقة</b><span class="bd j">إدغام جائز</span></div><div class="exs"><span class="ex">مَالِيَهْ ۜ هَلَكَ</span></div><small>وجهان صحيحان لحفص: الإظهار مع سكتة لطيفة على الهاء، أو الإدغام.</small></div><div class="hk"><div class="hk-h"><b>الكبير</b><span class="bd z">إظهار واجب</span></div><div class="exs"><span class="ex">مَنَاسِكَكُمْ</span><span class="ex">وُجُوهُهُمْ</span></div></div><div class="hk"><div class="hk-h"><b>كلمات من الكبير تُدغم</b><span class="bd w">إدغام واجب</span></div><div class="exs"><span class="ex">مَكَّنِّي</span><span class="ex">تَأْمُرُونِّي</span><span class="ex">أَتُحَاجُّونِّي</span><span class="ex">نِعِمَّا</span></div><small>رُسمت في المصحف بحرف واحد مشدَّد، فتُقرأ مدغمة.</small></div><div class="hk"><div class="hk-h"><b>«لَا تَأْمَنَّا» في يوسف</b><span class="bd w">إدغام واجب</span></div><div class="exs"><span class="ex">تَأْمَنَّا</span></div><small>تُدغم مع الإشمام (ضم الشفتين)، ويجوز فيها الروم (اختلاس الحركة)، وعليه فلا إدغام تام.</small></div><div class="hk"><div class="hk-h"><b>المطلق</b><span class="bd z">إظهار واجب</span></div><div class="exs"><span class="ex">شَقَقْنَا</span><span class="ex">مَدَدْنَاهَا</span></div></div>'},
+  {h:'أحكام المتجانسين',b:'<div class="hk"><div class="hk-h"><b>الصغير: الأصل</b><span class="bd z">إظهار واجب</span></div><div class="exs"><span class="ex">فَاصْفَحْ عَنْهُمْ</span><span class="ex">عَلَيْهِمْ وَلَا</span></div><small>الإظهار هو الأصل، إلا في سبعة مواضع:</small></div><div class="t7"><div><i>١</i><b>الدال في التاء</b><div class="exs"><span class="ex">قَدْ تَبَيَّنَ</span><span class="ex">عَبَدْتُمْ</span></div><span class="bd w">واجب · كامل</span></div><div><i>٢</i><b>التاء في الدال</b><div class="exs"><span class="ex">أُجِيبَتْ دَعْوَتُكُمَا</span><span class="ex">أَثْقَلَتْ دَعَوَا</span></div><span class="bd w">واجب · كامل</span></div><div><i>٣</i><b>التاء في الطاء</b><div class="exs"><span class="ex">قَالَتْ طَائِفَةٌ</span><span class="ex">وَدَّتْ طَائِفَةٌ</span></div><span class="bd w">واجب · كامل</span></div><div><i>٤</i><b>الطاء في التاء</b><div class="exs"><span class="ex">بَسَطْتَ</span><span class="ex">أَحَطْتُ</span><span class="ex">فَرَّطْتُمْ</span></div><span class="bd w">واجب · ناقص</span><small>تبقى صفة الإطباق، فلا تُقلب الطاء تاءً خالصة.</small></div><div><i>٥</i><b>الثاء في الذال</b><div class="exs"><span class="ex">يَلْهَثْ ذَلِكَ</span></div><span class="bd w">واجب · كامل</span></div><div><i>٦</i><b>الذال في الظاء</b><div class="exs"><span class="ex">إِذْ ظَلَمُوا</span></div><span class="bd w">واجب · كامل</span></div><div><i>٧</i><b>الباء في الميم</b><div class="exs"><span class="ex">ارْكَبْ مَعَنَا</span></div><span class="bd w">واجب · كامل</span></div></div><p class="note">الموضعان ٥ و٧ إدغامهما لحفص من طريق الشاطبية.</p><div class="hk"><div class="hk-h"><b>الميم الساكنة عند الباء</b><span class="bd x">إخفاء</span></div><div class="exs"><span class="ex">تَرْمِيهِمْ بِحِجَارَةٍ</span></div><small>متجانسان أيضًا، لكن لهما حكم خاص هو الإخفاء الشفوي.</small></div><div class="hk"><div class="hk-h"><b>الكبير والمطلق</b><span class="bd z">إظهار واجب</span></div><div class="exs"><span class="ex">الصَّالِحَاتِ طُوبَى</span><span class="ex">تَطْهِيرًا</span></div></div>'},
+  {h:'أحكام المتقاربين',b:'<div class="hk"><div class="hk-h"><b>الصغير: الأصل</b><span class="bd z">إظهار واجب</span></div><div class="exs"><span class="ex">قَدْ سَمِعَ</span><span class="ex">قُلْ نَعَمْ</span></div><small>الإظهار هو الأصل، إلا في هذه المواضع:</small></div><div class="t7"><div><i>١</i><b>اللام الساكنة في الراء</b><div class="exs"><span class="ex">قُلْ رَبِّ</span><span class="ex">بَلْ رَفَعَهُ</span></div><span class="bd w">واجب · كامل</span></div><div><i>٢</i><b>القاف في الكاف</b><div class="exs"><span class="ex">أَلَمْ نَخْلُقْكُمْ</span></div><span class="bd w">واجب</span><small>الإدغام واجب، والجائز صفته: كامل (وهو المقدَّم)، أو ناقص مع إبقاء استعلاء القاف.</small></div><div><i>٣</i><b>النون الساكنة والتنوين في اللام والراء</b><div class="exs"><span class="ex">مِنْ رَبِّهِمْ</span><span class="ex">هُدًى لِلْمُتَّقِينَ</span></div><span class="bd w">واجب · بلا غنة</span></div><div><i>٤</i><b>لام التعريف في الحروف الشمسية</b><div class="exs"><span class="ex">الرَّحْمَنِ</span><span class="ex">النَّاسِ</span></div><span class="bd w">واجب · كامل</span></div></div><div class="hk"><div class="hk-h"><b>سكتتان تمنعان الإدغام</b><span class="bd k">سكت واجب</span></div><div class="exs"><span class="ex">بَلْ ۜ رَانَ</span><span class="ex">مَنْ ۜ رَاقٍ</span></div><small>يُسكت سكتة لطيفة بلا تنفس، فيظهر الحرف الأول.</small></div><div class="hk"><div class="hk-h"><b>الكبير والمطلق</b><span class="bd z">إظهار واجب</span></div><div class="exs"><span class="ex">خَلَقَكُمْ</span></div></div>'},
+  {h:'أحكام المتباعدين',b:'<div class="hk"><div class="hk-h"><b>في جميع أحواله</b><span class="bd z">إظهار واجب</span></div><div class="exs"><span class="ex">يَنْأَوْنَ</span><span class="ex">مِنْ عَلَقٍ</span><span class="ex">الْحَمْدُ</span></div><small>لا يُدغم حرف في حرف بعيد عنه.</small></div>'},
+  {h:'اربطي الباب بما درستِ',b:'<p>كثير من الأحكام السابقة هي في الحقيقة علاقات بين حرفين:</p><table class="lnk"><tr><th>الحكم الذي درستِه</th><th>مثاله</th><th>العلاقة</th></tr><tr><td>الإدغام الشفوي</td><td class="ex">لَهُمْ مَا</td><td>متماثلان صغير</td></tr><tr><td>إدغام النون في النون</td><td class="ex">مِنْ نُورٍ</td><td>متماثلان صغير</td></tr><tr><td>الإخفاء الشفوي</td><td class="ex">تَرْمِيهِمْ بِحِجَارَةٍ</td><td>متجانسان صغير</td></tr><tr><td>الإظهار الشفوي عند الواو</td><td class="ex">عَلَيْهِمْ وَلَا</td><td>متجانسان صغير</td></tr><tr><td>الإدغام بلا غنة</td><td class="ex">مِنْ رَبِّهِمْ</td><td>متقاربان صغير</td></tr><tr><td>الإظهار الحلقي</td><td class="ex">مِنْ عَلَقٍ</td><td>متباعدان</td></tr></table>'}
  ],
  quiz:[
-  {q:'الحرفان المتفقان مخرجًا وصفة:',o:['متماثلان','متجانسان','متقاربان','متباعدان'],a:0},
-  {q:'الحرفان المتفقان مخرجًا المختلفان صفة:',o:['متجانسان','متماثلان','متقاربان','متباعدان'],a:0},
-  {q:'«قَدْ تَبَيَّنَ» الدال والتاء:',o:['متجانسان صغير','متماثلان كبير','متقاربان','متباعدان'],a:0},
-  {q:'«قُلْ رَبِّ» اللام والراء:',o:['متقاربان صغير','متجانسان','متماثلان','متباعدان'],a:0},
-  {q:'إذا كان الأول ساكنًا والثاني متحركًا فهو:',o:['صغير','كبير','مطلق','متباعد'],a:0},
-  {q:'حكم المتماثلين الصغير لحفص:',o:['الإدغام وجوبًا إلا إذا كان الأول حرف مد','الإظهار دائمًا','الإخفاء','القلب'],a:0},
-  {q:'«قَالُوا وَهُمْ» حكمها:',o:['الإظهار لأن الأول حرف مد','الإدغام','الإخفاء','الإقلاب'],a:0},
-  {q:'«بَسَطْتَ» فيها:',o:['إدغام ناقص للطاء في التاء','إظهار','إدغام كامل','إخفاء'],a:0},
-  {q:'«ارْكَبْ مَعَنَا» فيها:',o:['إدغام الباء في الميم','إظهار','إخفاء شفوي','إقلاب'],a:0},
-  {q:'حكم المتباعدين:',o:['الإظهار','الإدغام','الإخفاء','القلب'],a:0}
+  {q:'الحرفان اللذان اتَّحدا مخرجًا وصفاتٍ:',o:['متماثلان', 'متجانسان', 'متقاربان', 'متباعدان'],a:0},
+  {q:'حرفان من مخرج واحد، وتختلف بعض صفاتهما:',o:['متجانسان', 'متماثلان', 'متقاربان', 'متباعدان'],a:0},
+  {q:'اللام والراء:',o:['متقاربان', 'متجانسان', 'متماثلان', 'متباعدان'],a:0},
+  {q:'الأول متحرك والثاني ساكن، مثل «شَقَقْنَا»:',o:['مطلق', 'صغير', 'كبير', 'متباعد'],a:0},
+  {q:'حكم «قَدْ دَخَلُوا»:',o:['إدغام واجب', 'إظهار واجب', 'إدغام جائز', 'إخفاء'],a:0},
+  {q:'لماذا لا تُدغم «قَالُوا وَهُمْ»؟',o:['لأن الأول حرف مد', 'لأنهما متباعدان', 'لأنه كبير', 'لأن فيها سكتًا'],a:0},
+  {q:'حكم «مَالِيَهْ ۜ هَلَكَ» لحفص:',o:['إدغام جائز مع وجه الإظهار بسكتة', 'إدغام واجب', 'إظهار واجب فقط', 'إخفاء'],a:0},
+  {q:'أيُّ كلمة من الكبير تُدغم لحفص؟',o:['مَكَّنِّي', 'مَنَاسِكَكُمْ', 'خَلَقَكُمْ', 'وُجُوهُهُمْ'],a:0},
+  {q:'«بَسَطْتَ» فيها:',o:['إدغام متجانسين ناقص', 'إدغام متجانسين كامل', 'إظهار', 'إخفاء'],a:0},
+  {q:'استخرجي العلاقة في «إِذْ ظَلَمُوا»:',o:['متجانسان صغير، إدغام واجب', 'متقاربان صغير، إظهار', 'متماثلان صغير، إدغام واجب', 'متباعدان، إظهار'],a:0},
+  {q:'استخرجي الحكم في «فَاصْفَحْ عَنْهُمْ»:',o:['متجانسان صغير، إظهار', 'متجانسان صغير، إدغام', 'متقاربان، إدغام', 'متماثلان، إدغام'],a:0},
+  {q:'في «أَلَمْ نَخْلُقْكُمْ» الجائز هو:',o:['صفة الإدغام: كامل أو ناقص', 'الإدغام والإظهار', 'الإظهار مع السكت', 'الإخفاء والإدغام'],a:0},
+  {q:'لماذا تُظهر اللام في «بَلْ ۜ رَانَ»؟',o:['لوجوب السكت عليها', 'لأنهما متباعدان', 'لأنه كبير', 'لأن اللام حرف مد'],a:0},
+  {q:'استخرجي العلاقة في «قَدْ سَمِعَ»:',o:['متقاربان صغير، إظهار', 'متجانسان صغير، إدغام', 'متماثلان، إدغام', 'متباعدان، إدغام'],a:0},
+  {q:'«الصَّالِحَاتِ طُوبَى» التاء والطاء:',o:['متجانسان كبير، إظهار', 'متجانسان صغير، إدغام', 'متقاربان، إدغام', 'متماثلان، إظهار'],a:0}
  ]},
-
 {id:'wasl',lvl:2,title:'همزة الوصل',sub:'مواضعها، وبأي حركة يُبدأ بها',tool:'wasl',
  sec:[
   {h:'تعريفها',b:'<p><b>همزة الوصل:</b> همزة زائدة في أول الكلمة، يُتوصَّل بها إلى النطق بالساكن. <b>تثبت في الابتداء وتسقط في الوصل.</b></p><p><b>همزة القطع:</b> تثبت في الحالين: <span class="ex">أَنْعَمْتَ، إِيَّاكَ</span></p>'},
@@ -921,26 +958,34 @@ TOOLS.sifat=function(body,l){
 
 /* ---------- ٧. كشَّاف العلاقات ---------- */
 var REL=[
- {p:'اضْرِ<u>ب بِ</u>عَصَاكَ',a:'ب',b:'ب',t:'متماثلان',s:'صغير',h:'إدغام واجب'},
- {p:'قَ<u>دْ دَ</u>خَلُوا',a:'د',b:'د',t:'متماثلان',s:'صغير',h:'إدغام واجب'},
- {p:'قَالُ<u>وا وَ</u>هُمْ',a:'و',b:'و',t:'متماثلان',s:'صغير',h:'إظهار مع المد، لأن الأول حرف مد'},
- {p:'قَ<u>دْ تَ</u>بَيَّنَ',a:'د',b:'ت',t:'متجانسان',s:'صغير',h:'إدغام كامل'},
- {p:'بَسَ<u>طْتَ</u>',a:'ط',b:'ت',t:'متجانسان',s:'صغير',h:'إدغام ناقص (تبقى صفة الإطباق)'},
- {p:'يَلْهَ<u>ثْ ذَ</u>لِكَ',a:'ث',b:'ذ',t:'متجانسان',s:'صغير',h:'إدغام كامل'},
- {p:'إِ<u>ذْ ظَ</u>لَمُوا',a:'ذ',b:'ظ',t:'متجانسان',s:'صغير',h:'إدغام كامل'},
- {p:'ارْكَ<u>بْ مَ</u>عَنَا',a:'ب',b:'م',t:'متجانسان',s:'صغير',h:'إدغام كامل'},
- {p:'قُ<u>لْ رَ</u>بِّ',a:'ل',b:'ر',t:'متقاربان',s:'صغير',h:'إدغام كامل'},
- {p:'نَخْلُ<u>قْكُ</u>مْ',a:'ق',b:'ك',t:'متقاربان',s:'صغير',h:'إدغام كامل على المقدَّم'},
- {p:'قَ<u>دْ سَ</u>مِعَ',a:'د',b:'س',t:'متقاربان',s:'صغير',h:'إظهار لحفص'},
- {p:'يَ<u>نْأَ</u>وْنَ',a:'ن',b:'ء',t:'متباعدان',s:'صغير',h:'إظهار'},
- {p:'مَنَا<u>سِكَ</u>كُمْ',a:'ك',b:'ك',t:'متماثلان',s:'كبير',h:'إظهار لحفص'},
- {p:'<u>الْ</u>حَمْدُ',a:'ل',b:'ح',t:'متباعدان',s:'صغير',h:'إظهار (لام قمرية)'}];
+ {p:'اضْرِ<u>بْ بِ</u>عَصَاكَ',a:'ب',b:'ب',t:'متماثلان',s:'صغير',k:'w',h:'إدغام واجب'},
+ {p:'قَ<u>دْ دَ</u>خَلُوا',a:'د',b:'د',t:'متماثلان',s:'صغير',k:'w',h:'إدغام واجب'},
+ {p:'قَالُ<u>وا وَ</u>هُمْ',a:'و',b:'و',t:'متماثلان',s:'صغير',k:'z',h:'إظهار واجب، لأن الأول حرف مد'},
+ {p:'مَالِيَ<u>هْ ۜ هَ</u>لَكَ',a:'ه',b:'ه',t:'متماثلان',s:'صغير',k:'j',h:'إدغام جائز، أو إظهار مع سكتة'},
+ {p:'مَنَاسِ<u>كَكُ</u>مْ',a:'ك',b:'ك',t:'متماثلان',s:'كبير',k:'z',h:'إظهار واجب'},
+ {p:'مَكَّ<u>نِّي</u>',a:'ن',b:'ن',t:'متماثلان',s:'كبير',k:'w',h:'إدغام واجب، رُسمت بنون مشدَّدة'},
+ {p:'شَ<u>قَقْ</u>نَا',a:'ق',b:'ق',t:'متماثلان',s:'مطلق',k:'z',h:'إظهار واجب'},
+ {p:'قَ<u>دْ تَ</u>بَيَّنَ',a:'د',b:'ت',t:'متجانسان',s:'صغير',k:'w',h:'إدغام واجب كامل'},
+ {p:'بَسَ<u>طْتَ</u>',a:'ط',b:'ت',t:'متجانسان',s:'صغير',k:'w',h:'إدغام واجب ناقص، تبقى صفة الإطباق'},
+ {p:'يَلْهَ<u>ثْ ذَ</u>لِكَ',a:'ث',b:'ذ',t:'متجانسان',s:'صغير',k:'w',h:'إدغام واجب كامل'},
+ {p:'إِ<u>ذْ ظَ</u>لَمُوا',a:'ذ',b:'ظ',t:'متجانسان',s:'صغير',k:'w',h:'إدغام واجب كامل'},
+ {p:'ارْكَ<u>بْ مَ</u>عَنَا',a:'ب',b:'م',t:'متجانسان',s:'صغير',k:'w',h:'إدغام واجب كامل'},
+ {p:'فَاصْفَ<u>حْ عَ</u>نْهُمْ',a:'ح',b:'ع',t:'متجانسان',s:'صغير',k:'z',h:'إظهار واجب'},
+ {p:'الصَّالِحَا<u>تِ طُ</u>وبَى',a:'ت',b:'ط',t:'متجانسان',s:'كبير',k:'z',h:'إظهار واجب'},
+ {p:'قُ<u>لْ رَ</u>بِّ',a:'ل',b:'ر',t:'متقاربان',s:'صغير',k:'w',h:'إدغام واجب كامل'},
+ {p:'نَخْلُ<u>قْكُ</u>مْ',a:'ق',b:'ك',t:'متقاربان',s:'صغير',k:'w',h:'إدغام واجب، كامل (المقدَّم) أو ناقص'},
+ {p:'بَ<u>لْ ۜ رَ</u>انَ',a:'ل',b:'ر',t:'متقاربان',s:'صغير',k:'k',h:'سكت واجب، فتظهر اللام'},
+ {p:'مَ<u>نْ ۜ رَ</u>اقٍ',a:'ن',b:'ر',t:'متقاربان',s:'صغير',k:'k',h:'سكت واجب، فتظهر النون'},
+ {p:'قَ<u>دْ سَ</u>مِعَ',a:'د',b:'س',t:'متقاربان',s:'صغير',k:'z',h:'إظهار واجب'},
+ {p:'خَلَ<u>قَكُ</u>مْ',a:'ق',b:'ك',t:'متقاربان',s:'كبير',k:'z',h:'إظهار واجب'},
+ {p:'يَ<u>نْأَ</u>وْنَ',a:'ن',b:'ء',t:'متباعدان',s:'صغير',k:'z',h:'إظهار واجب'},
+ {p:'<u>الْحَ</u>مْدُ',a:'ل',b:'ح',t:'متباعدان',s:'صغير',k:'z',h:'إظهار واجب (لام قمرية)'}];
 TOOLS.relations=function(body,l){
   var t=toolBox(body,ICON.relations+' كشَّاف العلاقة','المسي مثالًا لتري نوع العلاقة بين الحرفين، وحكمها لحفص.');
   var info=E('div','info');info.textContent='اختاري مثالًا…';var list=E('div','exs');
-  REL.forEach(function(r){var b=B('tag',null,function(){info.innerHTML='<div class="g-p">'+r.p+'</div><b>'+r.t+' '+r.s+'</b>: <span class="lt">'+r.a+'</span> + <span class="lt">'+r.b+'</span><br>الحكم: '+r.h;});b.innerHTML='<span class="ex">'+r.p.replace(/<[^>]+>/g,'')+'</span>';b.style.border='0';b.style.cursor='pointer';list.appendChild(b);});
+  REL.forEach(function(r){var b=B('tag',null,function(){info.innerHTML='<div class="g-p">'+r.p+'</div><b>'+r.t+' '+r.s+'</b>: <span class="lt">'+r.a+'</span> + <span class="lt">'+r.b+'</span><div class="hk-r"><span class="bd '+r.k+'">'+r.h.split('،')[0]+'</span> '+(r.h.indexOf('،')>-1?r.h.slice(r.h.indexOf('،')+1):'')+'</div>';});b.innerHTML='<span class="ex">'+r.p.replace(/<[^>]+>/g,'')+'</span>';b.style.border='0';b.style.cursor='pointer';list.appendChild(b);});
   t.appendChild(list);t.appendChild(info);
-  t.appendChild(H('div','rule','<b>تذكير:</b> متماثلان = نفس المخرج والصفة · متجانسان = نفس المخرج واختلاف الصفة · متقاربان = تقارب في المخرج أو الصفة · متباعدان = تباعد المخرج واختلاف الصفة.'));
+  t.appendChild(H('div','rule','<b>تذكير:</b> متماثلان = حرف تكرَّر · متجانسان = مخرج واحد وصفات مختلفة · متقاربان = قُرب في المخرج أو الصفات أو فيهما · متباعدان = بُعد في المخرج واختلاف في الصفات.'));
   var t2=toolBox(body,'حدِّدي العلاقة');var TT=['متماثلان','متجانسان','متقاربان','متباعدان'];
   challenge(t2,'ابدئي التجربة',function(){var r=REL[Math.floor(Math.random()*REL.length)];return {q:'ما العلاقة بين الحرفين الملوَّنين؟',p:r.p,opts:TT,a:TT.indexOf(r.t)};},8,l.id);
 };
