@@ -547,7 +547,7 @@ var META={mabadi:['مب','#3fae86','flask'],maratib:['مر','#e09a2b','beaker'],
 var BY={};LESSONS.forEach(function(l,i){l.n=i+1;BY[l.id]=l;var m=META[l.id];l.sym=m[0];l.c=m[1];l.ves=m[2];});
 function heardList(){try{return JSON.parse(store('lab-listened')||'[]');}catch(e){return [];}}
 function heard(id){return heardList().indexOf(id)>=0;}
-function prevOf(l){var i=LESSONS.indexOf(l);return i>0?LESSONS[i-1]:null;}
+function prevOf(l){var i=LESSONS.indexOf(l),p=i>0?LESSONS[i-1]:null;return p&&p.lvl===l.lvl?p:null;}
 function unlocked(l){if(isT())return true;var p=prevOf(l);return !p||heard(p.id);}
 function note(t){var d=document.createElement('div');d.className='lab-toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
 function level(id){if(stamps()[id])return 1;if(store('lab-first-'+id))return .62;if(store('lab-seen-'+id))return .3;return 0;}
@@ -645,7 +645,7 @@ function listenBox(l){
   var box=E('div','listen');
   function paint(){
     box.innerHTML='';
-    if(heard(l.id)){box.className='listen done';box.innerHTML='<span class="li-ok">✓</span><span>استمعتِ لدرس التليجرام'+(LESSONS.indexOf(l)<LESSONS.length-1?'، وفُتح الدرس التالي':'')+'</span>';return;}
+    if(heard(l.id)){box.className='listen done';box.innerHTML='<span class="li-ok">✓</span><span>استمعتِ لدرس التليجرام'+(LESSONS[LESSONS.indexOf(l)+1]&&LESSONS[LESSONS.indexOf(l)+1].lvl===l.lvl?'، وفُتح الدرس التالي':'')+'</span>';return;}
     box.className='listen';
     var needW=false;try{needW=JSON.parse(store('lab-wordfor')||'[]').indexOf(l.id)>=0;}catch(e){}
     box.appendChild(H('div','li-q','<b>هل استمعتِ لدرس هذا الباب على التليجرام؟</b><span>'+(needW?'اكتبي كلمة السرِّ التي ذكرتها المعلمة في التسجيل.':'أكِّدي استماعكِ ليُفتح الدرس التالي.')+'</span>'));
