@@ -79,7 +79,8 @@ var SN={};STN.forEach(function(x){SN[x[0]]=x[1];});
 var GN={unknown:'العينة المجهولة',sorter:'أنابيب التصنيف',errors:'مختبر كشف الأخطاء',microscope:'تحدي المجهر',madd:'ميزان المدود',ghunna:'جهاز قياس الغنة',
  ch1_memory:'خزانة المبادئ العشرة',ch1_haq:'حقُّ الحرف ومستحقُّه',ch1_chain:'سلسلة التعريف',ch2_speedo:'عدَّاد السرعة',ch2_dishes:'أطباق العيِّنات',ch2_conveyor:'جهاز الطرد المركزي',
  ch3_periodic:'الجدول الدوري للنون',ch3_equation:'معادلة التفاعل',ch3_timed:'مؤقِّت التفاعل',ch4_switch:'لوحة التحويل',ch4_particles:'عدَّاد الجسيمات',ch4_equation:'أكملي التفاعل',
- ch5_scale:'ميزان القوة',ch5_pulse:'نابض الحركات',ch5_sorter:'فرز المدود'};
+ ch5_scale:'ميزان القوة',ch5_pulse:'نابض الحركات',ch5_sorter:'فرز المدود',
+ ch6_memory:'خزانة المخارج',ch6_sorter:'دوارق المخارج',ch6_conveyor:'سير الألقاب',ch7_memory:'خزانة الصفات',ch7_sorter:'دورقا الجهر والهمس',ch7_conveyor:'سير الاستعلاء',ch8_sorter:'دوارق العلاقات',ch8_conveyor:'سير الأحكام',ch8_chain:'سلسلة العلاقات',ch9_sorter:'دوارق البدء',ch9_dishes:'أطباق الابتداء',ch9_chain:'سلسلة الوصل',ch10_sorter:'دورقا الراء',ch10_conveyor:'سير لفظ الجلالة',ch10_memory:'خزانة المراتب',ch11_sorter:'دوارق الوقف',ch11_conveyor:'سير الوقف',ch11_chain:'سلسلة الوقف'};
 function gname(g){return GN[g]||g;}
 function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
 function pct(a,b){return b?Math.round(a*100/b):null;}
