@@ -63,7 +63,7 @@ window.drawCertificate=function(canvas,o,logo,title){canvas.width=W;canvas.heigh
   ctx.fillStyle=GOLD;ctx.beginPath();ctx.moveTo(cx,dy-9);ctx.lineTo(cx+9,dy);ctx.lineTo(cx,dy+9);ctx.lineTo(cx-9,dy);ctx.closePath();ctx.fill();ctx.restore();
   text(ctx,'تتقدم سَنا الآي بجزيل الشكر للطالبة:',cx,605,'400 48px '+FB,NAVY);
   text(ctx,o.name||'',cx,735,'700 90px '+FB,GOLD3,1300);
-  rich(ctx,[['على حضورها دورة التجويد ','400 48px '+FB,NAVY2],['المستوى الأول','700 48px '+FB,NAVY],['،','400 48px '+FB,NAVY2]],cx,855);
+  rich(ctx,[['على حضورها دورة التجويد ','400 48px '+FB,NAVY2],['المستوى '+(o.level||'الأول'),'700 48px '+FB,NAVY],['،','400 48px '+FB,NAVY2]],cx,855);
   rich(ctx,[['وحصولها على نسبة: ','400 48px '+FB,NAVY2],[ar(o.pct)+'٪','700 56px '+FQ,GOLD3]],cx,940);
   text(ctx,'سائلين الله أن يتقبل منها وينفع بعلمها',cx,1065,'400 44px '+FB,GRAY);
   var d=o.date?new Date(o.date):new Date();

@@ -37,7 +37,7 @@ function img(src){return new Promise(function(ok,no){var i=new Image();i.onload=
 function draw(c){
   var fonts=[new FontFace('CertCairo','url(fonts/Cairo.ttf)',{weight:'200 1000'}),new FontFace('CertAmiri','url(fonts/Amiri-Regular.ttf)',{weight:'400'}),new FontFace('CertAmiri','url(fonts/Amiri-Bold.ttf)',{weight:'700'})].map(function(f){return f.load().then(function(x){document.fonts.add(x);return x;});});
   Promise.all([img('cert-logo.png'),img('cert-title.png')].concat(fonts)).then(function(r){
-    var cv=document.getElementById('c');drawCertificate(cv,{name:c.name,pct:c.pct,date:c.date,hijri:c.hijri},r[0],r[1]);
+    var cv=document.getElementById('c');drawCertificate(cv,{name:c.name,pct:c.pct,date:c.date,hijri:c.hijri,level:c.level},r[0],r[1]);
     var url=cv.toDataURL('image/jpeg',.92);
     app.innerHTML='<img id="img" alt="الشهادة"><a class="cta" id="dl">تحميل الشهادة</a><p class="note">'+(OLDAPP?'لتحميل الشهادة حدِّثي تطبيق المختبر من <a href="https://github.com/Rehab1Sama/Tajweed/releases/latest/download/tajweed-lab.apk">هذا الرابط</a>، أو افتحي الموقع من المتصفح، أو صوِّري الشاشة 🌸':APP?'تُحفظ الشهادة في معرض الصور داخل مجلد «مختبر التجويد» 🌸':'إن لم يبدأ التحميل، اضغطي على الشهادة مطوَّلًا ثم اختاري «حفظ الصورة» 🌸')+'</p>'+(SID?'':'<p><a class="cta" style="background:#fff;color:#16323a;border:1px solid #d9e2e1;box-shadow:none" href="exam.html#review">راجعي أسئلة الاختبار وإجاباتكِ ‹</a></p>');
     document.getElementById('img').src=url;var a=document.getElementById('dl');a.href=url;a.download='شهادة-'+(c.name||'مختبر-التجويد').replace(/\s+/g,'-')+'.jpg';
@@ -47,7 +47,7 @@ if(SID&&ADM){rpc('admin_cert',{p_token:ADM,p_sid:+SID}).then(function(r){if(!r.c
 else if(!TOK){msg('سجِّلي دخولك أولًا','<p><a href="index.html">الذهاب لتسجيل الدخول ‹</a></p>');}
 else rpc('my_certificate',{p_token:TOK}).then(function(r){
   if(!r.open)return msg('الشهادة لم تُعتمد بعد','<p>ستظهر شهادتكِ هنا بعد اعتمادها من الأستاذة بإذن الله 🌸</p>');
-  if(!r.eligible)return msg('الشهادة بعد الاختبار','<p>تظهر الشهادة لمن أدَّت اختبار المستوى الأول.</p>');
+  if(!r.eligible)return msg('الشهادة بعد الاختبار','<p>تظهر الشهادة لمن أدَّت الاختبار النهائي.</p>');
   draw(r);
 }).catch(function(x){if(/SESSION/.test(x.message))msg('انتهت جلستكِ','<p><a href="index.html">سجِّلي الدخول من جديد ‹</a></p>');else msg('تعذَّر الاتصال','<p>تأكدي من الإنترنت ثم حدِّثي الصفحة.</p>');});
 </script>
